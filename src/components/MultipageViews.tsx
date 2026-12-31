@@ -504,7 +504,7 @@ export const ServicesPage: React.FC<{
               const isExpanded = expandedSlug === service.slug;
               return (
                 <Reveal key={service.num} delay={idx * 70} className="h-full">
-                  <article className="group h-full rounded-[28px] border border-[var(--border)] updraft-card-surface p-6 sm:p-7 flex flex-col justify-between shadow-[var(--elev-2)] transition-all duration-300 hover:shadow-[var(--elev-4)] hover:border-[#901a1d]/60">
+                  <article id={service.slug} className="scroll-mt-24 group h-full rounded-[28px] border border-[var(--border)] updraft-card-surface p-6 sm:p-7 flex flex-col justify-between shadow-[var(--elev-2)] transition-all duration-300 hover:shadow-[var(--elev-4)] hover:border-[#901a1d]/60">
                     {/* Card Top Content */}
                     <div className="flex-1 flex flex-col">
                       <div className="flex items-center justify-between pb-4 mb-4 border-b border-[var(--border)] font-mono text-[11px] uppercase tracking-[0.12em]">
