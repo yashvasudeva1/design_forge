@@ -35,7 +35,7 @@ export const FaqSection: React.FC = () => {
               className="mt-2 font-display text-[clamp(36px,4.8vw,72px)] leading-[0.95] tracking-[-0.03em] text-[var(--foreground)]"
             >
               Direct answers from{' '}
-              <span className="font-editorial italic font-normal text-[#901a1d]">
+              <span className="">
                 the forge.
               </span>
             </h2>
@@ -63,9 +63,9 @@ export const FaqSection: React.FC = () => {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => handleSelectQuestion(item.id)}
-                  className={`w-full text-left rounded-[22px] border p-4 sm:p-5 transition-all duration-200 cursor-pointer flex items-start justify-between gap-4 ${
+                  className={`w-full text-left rounded-none border p-4 sm:p-5 transition-all duration-200 cursor-pointer flex items-start justify-between gap-4 ${
                     isSelected
-                      ? 'border-[#901a1d] bg-[#141413] text-white shadow-[var(--elev-3)]'
+                      ? 'border-[#901a1d] bg-[#141413] text-white'
                       : 'border-[var(--border)] bg-[var(--panel)] text-[var(--foreground)] hover:border-[#901a1d]/50'
                   }`}
                 >
@@ -97,13 +97,13 @@ export const FaqSection: React.FC = () => {
           <div
             id="faq-answer-panel"
             role="tabpanel"
-            className="lg:col-span-7 rounded-[28px] border border-[var(--border)] updraft-card-surface p-6 sm:p-10 shadow-[var(--elev-3)] flex flex-col justify-between min-h-[360px] sm:min-h-[380px]"
+            className="lg:col-span-7 rounded-none border border-[var(--border)] updraft-card-surface p-6 sm:p-10 flex flex-col justify-between min-h-[360px] sm:min-h-[380px]"
           >
             <div>
               {/* Top Thread Header */}
               <div className="flex items-center justify-between pb-5 mb-6 border-b border-[var(--border)]">
                 <div className="flex items-center gap-3">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#f2efe9] border border-black/10 shadow-sm">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-none bg-[#f2efe9] border border-black/10">
                     <ForgeMark className="w-6 h-6" />
                   </span>
                   <div>
@@ -121,7 +121,7 @@ export const FaqSection: React.FC = () => {
               </div>
 
               {/* Client Prompt Bubble */}
-              <div className="rounded-2xl bg-[var(--shell)] border border-[var(--border)] px-5 py-4 mb-6">
+              <div className="rounded-none bg-[var(--shell)] border border-[var(--border)] px-5 py-4 mb-6">
                 <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
                   Client Question
                 </div>

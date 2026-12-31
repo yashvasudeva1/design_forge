@@ -75,7 +75,7 @@ export const InteractivePlate: React.FC<InteractivePlateProps> = ({
         </div>
 
         {/* Interactive Dark Architectural Stage */}
-        <div className="border border-black bg-[#050505] text-white shadow-[0_26px_64px_rgba(0,0,0,0.22)] overflow-hidden">
+        <div className="border border-black bg-[#050505] text-white overflow-hidden">
           {/* Top Studio Status Bar with Actual Design Forge SVG Mark */}
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/12 bg-[#0a0a0a] px-6 sm:px-8 py-4">
             <div className="flex items-center gap-3.5">
@@ -167,7 +167,7 @@ export const InteractivePlate: React.FC<InteractivePlateProps> = ({
                       <ArrowUpRight
                         className={`w-4 h-4 transition-transform duration-150 ${
                           isActive
-                            ? 'translate-x-0.5 -translate-y-0.5 text-white'
+                            ? 'translate-x-0.5 text-white'
                             : 'text-white/30 group-hover:text-white/70'
                         }`}
                       />
@@ -194,12 +194,12 @@ export const InteractivePlate: React.FC<InteractivePlateProps> = ({
                 <div className="sm:col-span-6">
                   <div
                     onClick={() => onSelectProject && onSelectProject(activeProject)}
-                    className="group relative aspect-[4/3] w-full overflow-hidden border border-white/15 bg-black cursor-pointer shadow-[0_18px_40px_rgba(0,0,0,0.65)]"
+                    className="group relative aspect-[4/3] w-full overflow-hidden border border-white/15 bg-black cursor-pointer"
                   >
                     <img
                       src={activeProject.image}
                       alt={activeProject.title}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="h-full w-full object-cover transition-transform duration-500"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
                     <div className="absolute top-3 left-3 bg-[#901a1d] px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.1em] text-white">

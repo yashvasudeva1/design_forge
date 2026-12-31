@@ -73,11 +73,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-project-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 sm:p-6 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 sm:p-6"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto border border-[var(--border)] bg-[var(--panel)] shadow-[var(--elev-5)]"
+        className="relative w-full max-w-4xl max-h-[90vh] overflow-y-auto border border-[var(--border)] bg-[var(--panel)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Bar inside Modal (Jakob's Law + Fitts's Law 44px Controls) */}
@@ -140,7 +140,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                   alt={project.title}
                   referrerPolicy="no-referrer"
                   onError={() => setImgError(true)}
-                  className="max-h-[400px] w-auto object-contain shadow-xl"
+                  className="max-h-[400px] w-auto object-contain"
                 />
               ) : (
                 <div

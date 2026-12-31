@@ -47,7 +47,7 @@ const ProjectTile: React.FC<{
             referrerPolicy="no-referrer"
             loading="lazy"
             onError={() => setImgError(true)}
-            className="h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+            className="h-full w-full object-cover transition-transform duration-300 ease-out"
           />
         ) : (
           /* Zero-Broken-Image Policy: Bespoke architectural specimen fallback */

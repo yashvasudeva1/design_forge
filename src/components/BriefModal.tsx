@@ -199,11 +199,11 @@ export const BriefModal: React.FC<BriefModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="brief-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 sm:p-6 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 sm:p-6"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto border border-[var(--border)] bg-[var(--panel)] shadow-[var(--elev-5)]"
+        className="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto border border-[var(--border)] bg-[var(--panel)]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Top Bar (Jakob's Law + Fitts's Law 44px Close Button) */}
@@ -259,7 +259,7 @@ export const BriefModal: React.FC<BriefModalProps> = ({
 
             {submitted ? (
               /* Peak-End Rule: Memorable Studio Commission Dossier Receipt */
-              <div className="mt-7 border border-black bg-[#070707] text-white p-6 sm:p-8 shadow-[var(--elev-4)] animate-stage-swap">
+              <div className="mt-7 border border-black bg-[#070707] text-white p-6 sm:p-8 animate-stage-swap">
                 <div className="flex items-center justify-between border-b border-white/15 pb-4">
                   <div className="flex items-center gap-3">
                     <span className="flex h-9 w-9 items-center justify-center bg-[#901a1d] text-white">
