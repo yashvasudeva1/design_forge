@@ -68,7 +68,7 @@ const WallCellsLayer = memo(function WallCellsLayer({
               onError={(e) => {
                 (e.currentTarget as HTMLImageElement).style.display = 'none';
               }}
-              className="relative z-10 h-full w-full select-none object-cover bg-[#0d0d0d] transition-transform duration-500 group-hover:scale-[1.04]"
+              className="relative z-10 h-full w-full select-none object-cover bg-[#0d0d0d] transition-transform duration-500"
             />
             {/* Bottom caption bar on every large wall card */}
             <div
@@ -164,7 +164,7 @@ const FeaturedMomentCard: React.FC<{
   }
 
   const iconBtnClass =
-    'flex size-9 items-center justify-center rounded-full border border-white/20 bg-black/75 text-white/90 backdrop-blur-md hover:bg-[#901a1d] hover:border-[#901a1d] hover:text-white transition-colors cursor-pointer';
+    'flex size-9 items-center justify-center rounded-full border border-white/20 bg-black/75 text-white/90 hover:bg-[#901a1d] hover:border-[#901a1d] hover:text-white transition-colors cursor-pointer';
 
   const LikeBtn = (
     <button
@@ -303,7 +303,7 @@ const FeaturedMomentCard: React.FC<{
 
       {/* Left Floating Actions on Desktop Expanded */}
       {expanded && !isMobile && (
-        <div className="absolute right-full top-1/2 mr-4 flex -translate-y-1/2 flex-col gap-2">
+        <div className="absolute right-full top-1/2 mr-4 flex/2 flex-col gap-2">
           {LikeBtn}
           {SaveBtn}
         </div>
@@ -311,7 +311,7 @@ const FeaturedMomentCard: React.FC<{
 
       {/* Right Floating Actions on Desktop Expanded */}
       {expanded && !isMobile && (
-        <div className="absolute left-full top-1/2 ml-4 flex -translate-y-1/2 flex-col gap-2">
+        <div className="absolute left-full top-1/2 ml-4 flex/2 flex-col gap-2">
           {ShareBtn}
           {InspectBtn}
           {CloseBtn}
@@ -405,7 +405,7 @@ const FeaturedMomentCard: React.FC<{
                 e.stopPropagation();
                 onCommission();
               }}
-              className="rounded-full bg-[#901a1d] text-white px-6 py-2.5 font-mono text-[11px] uppercase tracking-[0.08em] hover:bg-white hover:text-black transition-colors cursor-pointer whitespace-nowrap shadow-lg"
+              className="rounded-none bg-[#901a1d] text-white px-6 py-2.5 font-mono text-[11px] uppercase tracking-[0.08em] hover:bg-white hover:text-black transition-colors cursor-pointer whitespace-nowrap"
             >
               Commission Similar
             </button>
@@ -415,7 +415,7 @@ const FeaturedMomentCard: React.FC<{
                 e.stopPropagation();
                 onInspectFull();
               }}
-              className="rounded-full border border-white/25 bg-black/75 text-white px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.08em] hover:bg-white/15 backdrop-blur-md transition-colors cursor-pointer whitespace-nowrap"
+              className="rounded-none border border-white/25 bg-black/75 text-white px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.08em] hover:bg-white/15 transition-colors cursor-pointer whitespace-nowrap"
             >
               Inspect Details
             </button>
@@ -969,7 +969,7 @@ export const MomentsPortfolioWall: React.FC<MomentsPortfolioWallProps> = ({
                 handleCloseCentered();
                 setSelectedCategory(category);
               }}
-              className={`px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors cursor-pointer backdrop-blur-md border ${
+              className={`px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors cursor-pointer border ${
                 active
                   ? 'bg-[#901a1d] text-white border-[#901a1d]'
                   : 'bg-black/75 text-white/80 border-white/20 hover:text-white hover:border-white/50'
@@ -1000,7 +1000,7 @@ export const MomentsPortfolioWall: React.FC<MomentsPortfolioWallProps> = ({
           The wall parts wherever your cursor goes. Click any project to centre and inspect it.
         </p>
 
-        <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/75 px-3 py-1.5 backdrop-blur-md">
+        <div className="mt-3 inline-flex items-center gap-2 rounded-none border border-white/15 bg-black/75 px-3 py-1.5">
           <span className="h-1.5 w-1.5 rounded-full bg-[#901a1d] animate-pulse" />
           <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-white/90">
             This is just the tip of the iceberg · 150+ works delivered

@@ -401,8 +401,8 @@ const FEATURED_IDS = [8, 26, 6, 9, 10, 20, 11, 15, 5, 12];
 
 const BODIES = {
   '/': () => `
-<h1>We forge brands that ignite and endure.</h1>
-<p><strong>Logos, brand identities, print and digital design.</strong> Design Forge is an independent studio in Delhi. We build every brand from research up, so it works everywhere it appears.</p>
+<h1>We don’t design. We forge.</h1>
+<p>Design Forge is an independent studio in Delhi for logos, brand identities and print, built from research and made to work everywhere your brand appears.</p>
 <p><a href="/contact">Start a project</a> · <a href="/portfolio">See the portfolio</a></p>
 ${metrics()}
 <section>
@@ -412,7 +412,7 @@ ${metrics()}
 </section>
 ${caseStudyList()}
 <section>
-  <h2>What we believe</h2>
+  <h2>Approach</h2>
   <p>Templates give everyone the same logo. We start from your business instead: research first, then sketches, then a mark refined until it holds up at every size, from a favicon to a shop sign. The result is a brand that looks like you, not a template.</p>
 </section>
 <section>
@@ -494,7 +494,7 @@ const caseStudyList = () => `
 
 // Plain, readable styling for the brief moment before React takes over.
 const PRERENDER_STYLE =
-  '<style>#prerender{max-width:1100px;margin:0 auto;padding:24px 20px 64px;font-family:"Plus Jakarta Sans",system-ui,sans-serif;line-height:1.6;color:#141414}#prerender a{color:#901a1d}#prerender img{max-width:100%;height:auto}#prerender nav a{margin-right:4px}</style>';
+  '<style>#prerender{max-width:1100px;margin:0 auto;padding:24px 20px 64px;font-family:"Poppins",system-ui,sans-serif;line-height:1.6;color:#141414}#prerender a{color:#901a1d}#prerender img{max-width:100%;height:auto}#prerender nav a{margin-right:4px}</style>';
 
 // ----------------------------------------------------------------- head
 function headTags(route) {

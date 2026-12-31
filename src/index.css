@@ -4,9 +4,9 @@
 @layer base {
   :root {
     /* Updraft Tactile Warm Paper + Design Forge Crimson (#901A1D) & Obsidian Ink — Light Mode */
-    --background: #f2efe9;
-    --foreground: #141413;
-    --shell: #f2efe9;
+    --background: #f1efef;
+    --foreground: #000000;
+    --shell: #f1efef;
     --panel: #ffffff;
     --card: #ffffff;
     --card-foreground: #141413;
@@ -14,9 +14,9 @@
     --popover-foreground: #141413;
     --primary: #901a1d;
     --primary-foreground: #ffffff;
-    --secondary: #e8e4dc;
+    --secondary: #f4f3f0;
     --secondary-foreground: #141413;
-    --muted: #e6e2da;
+    --muted: #f1efeb;
     --muted-foreground: #575551;
     --accent: #901a1d;
     --accent-foreground: #ffffff;
@@ -30,11 +30,11 @@
     --crimson: #901a1d;
 
     /* Tactile Updraft Card Elevation Shadows */
-    --elev-1: 0 1px 2px rgba(20, 20, 19, 0.04), 0 4px 12px rgba(20, 20, 19, 0.04);
-    --elev-2: 0 2px 6px rgba(20, 20, 19, 0.05), 0 12px 24px -4px rgba(20, 20, 19, 0.06);
-    --elev-3: 0 4px 12px rgba(20, 20, 19, 0.06), 0 20px 36px -8px rgba(20, 20, 19, 0.09);
-    --elev-4: 0 8px 20px rgba(20, 20, 19, 0.08), 0 28px 48px -12px rgba(20, 20, 19, 0.12);
-    --elev-5: 0 16px 36px rgba(20, 20, 19, 0.12), 0 36px 64px -16px rgba(20, 20, 19, 0.18);
+    --elev-1: none;
+    --elev-2: none;
+    --elev-3: none;
+    --elev-4: none;
+    --elev-5: none;
   }
 
   .dark {
@@ -64,11 +64,11 @@
     --quest-fg: #ffffff;
     --crimson: #901a1d;
 
-    --elev-1: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 4px 12px rgba(0, 0, 0, 0.45);
-    --elev-2: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 10px 24px rgba(0, 0, 0, 0.55);
-    --elev-3: 0 0 0 1px rgba(255, 255, 255, 0.09), 0 18px 36px rgba(0, 0, 0, 0.65);
-    --elev-4: 0 0 0 1px rgba(255, 255, 255, 0.11), 0 24px 48px rgba(0, 0, 0, 0.75);
-    --elev-5: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 32px 64px rgba(0, 0, 0, 0.85);
+    --elev-1: none;
+    --elev-2: none;
+    --elev-3: none;
+    --elev-4: none;
+    --elev-5: none;
   }
 
   * {
@@ -79,7 +79,7 @@
     scroll-behavior: smooth;
     background-color: var(--shell);
     color: var(--foreground);
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     -webkit-text-size-adjust: 100%;
@@ -113,28 +113,33 @@
 }
 
 .font-display {
-  font-family: 'Bricolage Grotesque', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-weight: 800;
+  font-family: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  /* Anton is already condensed; ignore the tight tracking set on headings. */
+  letter-spacing: 0.005em !important;
 }
 
 .font-editorial {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  font-weight: 400;
 }
 
 .font-sans {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
 }
 
 .font-nav {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'League Spartan', 'Poppins', sans-serif;
+  font-weight: 600;
 }
 
 /* Small labels and numbers. Uses the body face (no separate monospace font) to
    keep the site to its brand typefaces; tabular figures keep numbers aligned. */
 .font-mono {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'League Spartan', 'Poppins', sans-serif;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
 }
 
 /* Updraft Topographic Weather/Contour Card Pattern */
@@ -206,7 +211,7 @@
   inset: 0;
   pointer-events: none;
   color: rgba(255, 255, 255, 0.9);
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   font-size: 10px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -321,7 +326,7 @@
 }
 
 [data-lens-bloom] .lb-word {
-  font-family: 'Instrument Serif', Georgia, serif;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   letter-spacing: -0.02em;
   white-space: nowrap;
   z-index: 40;
@@ -389,7 +394,7 @@
 }
 
 [data-lens-bloom] .lb-num {
-  font-family: 'Instrument Serif', Georgia, serif;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   font-style: italic;
   color: #901a1d;
   font-size: clamp(1.35rem, 2.2vw, 2rem);
@@ -397,7 +402,7 @@
 }
 
 [data-lens-bloom] .lb-name {
-  font-family: 'Instrument Serif', Georgia, serif;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   color: #ffffff;
   font-size: clamp(1.75rem, 2.8vw, 2.75rem);
   line-height: 1.02;
@@ -442,7 +447,7 @@
 [data-lens-bloom] .lb-counter {
   position: relative;
   z-index: 2;
-  font-family: 'Instrument Serif', Georgia, serif;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   font-size: clamp(1.5rem, 2.2vw, 2.1rem);
   line-height: 1;
   color: #ffffff;
@@ -465,7 +470,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   font-size: 10px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -533,3 +538,92 @@
   transform: translate3d(0, -4px, 0);
 }
 
+
+/* Brand label style (League Spartan, as on the Design Forge business card) */
+.brand-label {
+  font-family: 'League Spartan', 'Poppins', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* ------------------------------------------------------------------------
+ * Editorial reset: one typeface, flat white surfaces, no lift or glow.
+ * ---------------------------------------------------------------------- */
+.updraft-card-surface,
+.dark .updraft-card-surface {
+  background-image: none !important;
+  background-color: var(--panel);
+  border-radius: 0;
+}
+.forge-hover-lift,
+.forge-hover-lift:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+
+/* ---------------------------------------------------------------------------
+ * The strike: one orchestrated moment on the home hero.
+ * ------------------------------------------------------------------------- */
+.forge-strike {
+  transform-origin: 50% 100%;
+  animation: forge-strike 520ms cubic-bezier(0.2, 0.9, 0.25, 1) 280ms both;
+}
+@keyframes forge-strike {
+  0% { opacity: 0; transform: translateY(-0.45em) scaleY(1.08); }
+  62% { opacity: 1; transform: translateY(0.03em) scaleY(0.94); }
+  78% { transform: translateY(0) scaleY(1.02); }
+  100% { opacity: 1; transform: none; }
+}
+.forge-hero { animation: forge-jolt 180ms ease-out 600ms both; }
+@keyframes forge-jolt {
+  0% { transform: translateY(0); }
+  40% { transform: translateY(3px); }
+  100% { transform: translateY(0); }
+}
+.forge-sparks {
+  position: absolute;
+  left: 58%;
+  bottom: 0.12em;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.forge-sparks i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 7px;
+  height: 7px;
+  background: var(--c);
+  opacity: 0;
+  animation: forge-spark 900ms cubic-bezier(0.15, 0.7, 0.4, 1) calc(600ms + var(--d)) both;
+}
+@keyframes forge-spark {
+  0% { opacity: 1; transform: translate(0, 0); }
+  55% { opacity: 1; transform: translate(var(--dx), var(--dy)); }
+  100% { opacity: 0; transform: translate(calc(var(--dx) * 1.15), calc(var(--dy) * 0.55 + 60px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forge-strike, .forge-hero { animation: none; }
+  .forge-sparks { display: none; }
+}
+
+/* Printer's crop marks around a piece of work, set just outside its corners. */
+.crop-marks { position: relative; }
+.crop-marks::before {
+  content: '';
+  position: absolute;
+  inset: -14px;
+  pointer-events: none;
+  --m: var(--foreground);
+  background:
+    linear-gradient(var(--m), var(--m)) 0 14px / 9px 1px no-repeat,
+    linear-gradient(var(--m), var(--m)) 14px 0 / 1px 9px no-repeat,
+    linear-gradient(var(--m), var(--m)) 100% 14px / 9px 1px no-repeat,
+    linear-gradient(var(--m), var(--m)) calc(100% - 14px) 0 / 1px 9px no-repeat,
+    linear-gradient(var(--m), var(--m)) 0 calc(100% - 14px) / 9px 1px no-repeat,
+    linear-gradient(var(--m), var(--m)) 14px 100% / 1px 9px no-repeat,
+    linear-gradient(var(--m), var(--m)) 100% calc(100% - 14px) / 9px 1px no-repeat,
+    linear-gradient(var(--m), var(--m)) calc(100% - 14px) 100% / 1px 9px no-repeat;
+}

@@ -16,15 +16,12 @@ export const ProcessSteps: React.FC<{ onStartProject: () => void }> = ({ onStart
       <Reveal>
         <div className="mb-12 lg:mb-16 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
           <div className="lg:col-span-7">
-            <p className="text-[13px] font-medium uppercase tracking-[0.12em] text-[#901a1d]">
-              How we work
-            </p>
             <h2
               id="process-title"
               className="mt-2 font-display text-[clamp(36px,4.6vw,68px)] leading-[0.95] tracking-[-0.03em] text-[var(--foreground)]"
             >
               From brief to brand,{' '}
-              <span className="font-editorial italic font-normal text-[#901a1d]">in five steps.</span>
+              <span className="">in five steps.</span>
             </h2>
           </div>
           <p className="lg:col-span-5 text-[17px] leading-[1.6] text-[var(--muted-foreground)]">
@@ -41,7 +38,7 @@ export const ProcessSteps: React.FC<{ onStartProject: () => void }> = ({ onStart
             className="pt-7 pb-8 lg:px-6 lg:first:pl-0 border-b lg:border-b-0 border-[var(--border)] lg:[&:not(:last-child)]:border-r"
           >
             <Reveal delay={idx * 70}>
-              <span className="block font-editorial italic text-[#901a1d] text-[28px] leading-none">
+              <span className="block  text-[#901a1d] text-[28px] leading-none">
                 {step.num}
               </span>
               <h3 className="mt-5 font-display text-[24px] tracking-[-0.02em] text-[var(--foreground)]">
@@ -59,7 +56,7 @@ export const ProcessSteps: React.FC<{ onStartProject: () => void }> = ({ onStart
         <button
           type="button"
           onClick={onStartProject}
-          className="inline-flex items-center gap-2 rounded-full bg-[#901a1d] px-6 py-3 text-[14px] font-semibold text-white hover:bg-black dark:hover:bg-white dark:hover:text-black transition-colors"
+          className="inline-flex items-center gap-2 rounded-none bg-[#901a1d] px-6 py-3 text-[14px] font-semibold text-white hover:bg-black dark:hover:bg-white dark:hover:text-black transition-colors"
         >
           Start a project
           <ArrowUpRight className="w-4 h-4" />

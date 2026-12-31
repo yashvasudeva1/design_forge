@@ -61,10 +61,10 @@ export const ClientLogosMarquee: React.FC = () => (
     <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
       <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p className="text-[13px] font-medium uppercase tracking-[0.12em] text-[#901a1d]">Clients</p>
+          <p className="brand-label text-[13px] text-[#901a1d]">Clients</p>
           <h2 className="mt-2 font-display text-[clamp(30px,3.8vw,52px)] leading-[0.98] tracking-[-0.03em] text-[var(--foreground)]">
             Trusted by brands{' '}
-            <span className="font-editorial italic font-normal text-[#901a1d]">and institutions.</span>
+            <span className="">and institutions.</span>
           </h2>
         </div>
         <p className="max-w-[380px] text-[15px] leading-[1.5] text-[var(--muted-foreground)]">
@@ -72,11 +72,11 @@ export const ClientLogosMarquee: React.FC = () => (
         </p>
       </div>
 
-      <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3 sm:gap-4 rounded-[24px] sm:rounded-[32px] bg-[#080808] p-3 sm:p-5">
+      <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3 sm:gap-4 rounded-none sm:rounded-none bg-[#080808] p-3 sm:p-5">
         {CLIENT_LOGOS.map((logo) => (
           <li
             key={logo.id}
-            className="flex aspect-[4/3] items-center justify-center rounded-[16px] sm:rounded-[20px] border border-white/[0.09] bg-[#111111] p-4 sm:p-5"
+            className="flex aspect-[4/3] items-center justify-center rounded-none sm:rounded-none border border-white/[0.09] bg-[#111111] p-4 sm:p-5"
           >
             <img
               src={logo.src}

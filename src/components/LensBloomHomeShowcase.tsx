@@ -422,7 +422,7 @@ export const LensBloomHomeShowcase: React.FC<LensBloomHomeShowcaseProps> = ({
         className="relative h-[86vh] min-h-[680px] max-h-[900px] w-full select-none overflow-hidden bg-black text-white cursor-grab active:cursor-grabbing"
       >
         {/* Top Sub-bar inside the Lens Bloom stage */}
-        <div className="pointer-events-auto absolute inset-x-0 top-0 z-30 flex items-center justify-between border-b border-white/10 bg-black/50 backdrop-blur-sm px-4 sm:px-6 lg:px-10 py-4">
+        <div className="pointer-events-auto absolute inset-x-0 top-0 z-30 flex items-center justify-between border-b border-white/10 bg-black/50 px-4 sm:px-6 lg:px-10 py-4">
           <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-white/80 tabular-nums">
             <span className="inline-block h-[1.5px] w-6 bg-[#901a1d]" />
             <span>Exhibition Archive · 0{count} Curated Works</span>

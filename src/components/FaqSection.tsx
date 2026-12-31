@@ -27,15 +27,12 @@ export const FaqSection: React.FC = () => {
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6 border-t border-[var(--border)] pt-12">
           <div>
-            <p className="text-[13px] font-medium uppercase tracking-[0.12em] text-[#901a1d]">
-              Ask Us Anything
-            </p>
             <h2
               id="faq-title"
               className="mt-2 font-display text-[clamp(36px,4.8vw,72px)] leading-[0.95] tracking-[-0.03em] text-[var(--foreground)]"
             >
               Direct answers from{' '}
-              <span className="font-editorial italic font-normal text-[#901a1d]">
+              <span className="">
                 the forge.
               </span>
             </h2>
@@ -63,15 +60,15 @@ export const FaqSection: React.FC = () => {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => handleSelectQuestion(item.id)}
-                  className={`w-full text-left rounded-[22px] border p-4 sm:p-5 transition-all duration-200 cursor-pointer flex items-start justify-between gap-4 ${
+                  className={`w-full text-left rounded-none border p-4 sm:p-5 transition-all duration-200 cursor-pointer flex items-start justify-between gap-4 ${
                     isSelected
-                      ? 'border-[#901a1d] bg-[#141413] text-white shadow-[var(--elev-3)]'
+                      ? 'border-[#901a1d] bg-[#141413] text-white'
                       : 'border-[var(--border)] bg-[var(--panel)] text-[var(--foreground)] hover:border-[#901a1d]/50'
                   }`}
                 >
                   <div className="flex items-start gap-3.5">
                     <span
-                      className={`font-mono text-[11px] uppercase tracking-[0.1em] mt-0.5 ${
+                      className={`font-mono text-[11px] mt-0.5 ${
                         isSelected ? 'text-[#e15b5e] font-semibold' : 'text-[#901a1d]'
                       }`}
                     >
@@ -85,8 +82,9 @@ export const FaqSection: React.FC = () => {
                     className={`mt-0.5 font-mono text-xs shrink-0 ${
                       isSelected ? 'text-[#e15b5e]' : 'text-[var(--muted-foreground)]'
                     }`}
+                    aria-hidden="true"
                   >
-                    →
+                    {isSelected ? '−' : '+'}
                   </span>
                 </button>
               );
@@ -97,13 +95,13 @@ export const FaqSection: React.FC = () => {
           <div
             id="faq-answer-panel"
             role="tabpanel"
-            className="lg:col-span-7 rounded-[28px] border border-[var(--border)] updraft-card-surface p-6 sm:p-10 shadow-[var(--elev-3)] flex flex-col justify-between min-h-[360px] sm:min-h-[380px]"
+            className="lg:col-span-7 rounded-none border border-[var(--border)] updraft-card-surface p-6 sm:p-10 flex flex-col justify-between min-h-[360px] sm:min-h-[380px]"
           >
             <div>
               {/* Top Thread Header */}
               <div className="flex items-center justify-between pb-5 mb-6 border-b border-[var(--border)]">
                 <div className="flex items-center gap-3">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-[#f2efe9] border border-black/10 shadow-sm">
+                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-none bg-[#f2efe9] border border-black/10">
                     <ForgeMark className="w-6 h-6" />
                   </span>
                   <div>
@@ -111,7 +109,7 @@ export const FaqSection: React.FC = () => {
                       Design Forge Studio Desk
                     </div>
                     <div className="text-[12px] text-[var(--muted-foreground)]">
-                      Delhi, India · Direct Studio Reply
+                      Replies come from the studio in Delhi
                     </div>
                   </div>
                 </div>
@@ -121,8 +119,8 @@ export const FaqSection: React.FC = () => {
               </div>
 
               {/* Client Prompt Bubble */}
-              <div className="rounded-2xl bg-[var(--shell)] border border-[var(--border)] px-5 py-4 mb-6">
-                <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
+              <div className="rounded-none bg-[var(--shell)] border border-[var(--border)] px-5 py-4 mb-6">
+                <div className="font-mono text-[10px] text-[var(--muted-foreground)]">
                   Client Question
                 </div>
                 <div className="mt-1 font-display text-[20px] sm:text-[22px] leading-[1.25] text-[var(--foreground)]">
@@ -148,12 +146,12 @@ export const FaqSection: React.FC = () => {
             </div>
 
             <div className="mt-8 pt-5 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-4">
-              <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--muted-foreground)]">
+              <span className="font-mono text-[11px] text-[var(--muted-foreground)]">
                 Still have a specific brief question?
               </span>
               <a
                 href={`mailto:${CONTACT_INFO.email}?subject=Question%20for%20Design%20Forge`}
-                className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[#901a1d] font-semibold hover:underline"
+                className="inline-flex items-center gap-2 font-mono text-[11px] text-[#901a1d] font-semibold hover:underline"
               >
                 <span>Write to {CONTACT_INFO.email}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
