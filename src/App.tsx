@@ -103,15 +103,23 @@ export default function App() {
 
   useEffect(() => {
     const titles: Record<PageRoute, string> = {
-      '/': 'Design Forge: Visual Identity & Logo Design Studio',
-      '/about': 'About Studio · Philosophy & Vector Craft | Design Forge',
-      '/services': 'Design Services: Logos, Brand Identity, UI/UX & Print | Design Forge',
-      '/portfolio': 'Portfolio Archive · Curated Works & Real-World Mockups | Design Forge',
-      '/contact': 'Start a Project · Commission Custom Brand Identity | Design Forge',
+      '/': 'Design Forge: Logo & Brand Identity Design Studio in Delhi',
+      '/about': 'About Design Forge: Delhi Graphic Design Studio',
+      '/services': 'Design Services: Logo, Brand Identity, UI/UX & Print | Design Forge',
+      '/portfolio': 'Portfolio: Logo, Branding & Print Design Work | Design Forge',
+      '/contact': 'Contact Design Forge: Start a Logo or Branding Project',
       '/terms': 'Terms of Service | Design Forge',
       '/privacy': 'Privacy Policy | Design Forge',
     };
-    document.title = titles[currentPage] || 'Design Forge: Visual Identity & Logo Design Studio';
+    document.title = titles[currentPage] || titles['/'];
+
+    // Keep the canonical URL in step with in-app navigation. Each route's full
+    // SEO tags are written into its own HTML file at build time
+    // (scripts/prerender.mjs); this only matters after a client-side route change.
+    const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (canonical) {
+      canonical.href = new URL(currentPage, canonical.href).href;
+    }
   }, [currentPage]);
 
   useEffect(() => {
