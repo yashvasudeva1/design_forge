@@ -15,7 +15,7 @@ const SERVICE_FOR_CATEGORY: Record<ForgeProject['category'], string> = {
 };
 
 const Label: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <p className="text-[13px] font-medium uppercase tracking-[0.12em] text-[#901a1d]">{children}</p>
+  <p className="brand-label text-[13px] text-[#901a1d]">{children}</p>
 );
 
 interface CaseStudyPageProps {

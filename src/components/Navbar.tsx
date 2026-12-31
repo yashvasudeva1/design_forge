@@ -62,7 +62,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onStart
             />
           </a>
 
-          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-8 text-[15px]">
+          <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-8 brand-label text-[13px]">
             {NAV_PAGES.filter((item) => item.path !== '/').map((item) => (
               <a
                 key={item.path}
@@ -77,24 +77,24 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate, onStart
             <button
               type="button"
               onClick={() => onStartProject()}
-              className="text-[#901a1d] font-medium hover:text-[var(--foreground)] transition-colors cursor-pointer"
+              className="bg-[#901a1d] text-white px-5 py-3 hover:bg-[#141413] transition-colors cursor-pointer"
             >
-              Start a project →
+              Start a project
             </button>
           </nav>
 
           <button
             type="button"
             onClick={() => onStartProject()}
-            className="md:hidden text-[14px] text-[#901a1d] font-medium cursor-pointer"
+            className="md:hidden brand-label text-[12px] bg-[#901a1d] text-white px-4 py-2.5 cursor-pointer"
           >
-            Start a project →
+            Start a project
           </button>
         </div>
 
         <nav
           aria-label="Mobile page navigation"
-          className="md:hidden -mx-4 px-4 flex gap-6 overflow-x-auto pb-3 text-[14px]"
+          className="md:hidden -mx-4 px-4 flex gap-6 overflow-x-auto pb-3 brand-label text-[12px]"
         >
           {NAV_PAGES.filter((item) => item.path !== '/').map((item) => (
             <a

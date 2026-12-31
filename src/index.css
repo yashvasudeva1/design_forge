@@ -4,9 +4,9 @@
 @layer base {
   :root {
     /* Updraft Tactile Warm Paper + Design Forge Crimson (#901A1D) & Obsidian Ink — Light Mode */
-    --background: #ffffff;
+    --background: #f1efef;
     --foreground: #141413;
-    --shell: #ffffff;
+    --shell: #f1efef;
     --panel: #ffffff;
     --card: #ffffff;
     --card-foreground: #141413;
@@ -79,7 +79,7 @@
     scroll-behavior: smooth;
     background-color: var(--shell);
     color: var(--foreground);
-    font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     -webkit-text-size-adjust: 100%;
@@ -113,28 +113,33 @@
 }
 
 .font-display {
-  font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
-  font-weight: 500;
+  font-family: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  font-weight: 400;
+  text-transform: uppercase;
+  /* Anton is already condensed; ignore the tight tracking set on headings. */
+  letter-spacing: 0.005em !important;
 }
 
 .font-editorial {
-  font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  font-weight: 400;
 }
 
 .font-sans {
-  font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
 }
 
 .font-nav {
-  font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'League Spartan', 'Poppins', sans-serif;
+  font-weight: 600;
 }
 
 /* Small labels and numbers. Uses the body face (no separate monospace font) to
    keep the site to its brand typefaces; tabular figures keep numbers aligned. */
 .font-mono {
-  font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'League Spartan', 'Poppins', sans-serif;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
 }
 
 /* Updraft Topographic Weather/Contour Card Pattern */
@@ -206,7 +211,7 @@
   inset: 0;
   pointer-events: none;
   color: rgba(255, 255, 255, 0.9);
-  font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   font-size: 10px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -321,7 +326,7 @@
 }
 
 [data-lens-bloom] .lb-word {
-  font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   letter-spacing: -0.02em;
   white-space: nowrap;
   z-index: 40;
@@ -389,7 +394,7 @@
 }
 
 [data-lens-bloom] .lb-num {
-  font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   font-style: italic;
   color: #901a1d;
   font-size: clamp(1.35rem, 2.2vw, 2rem);
@@ -397,7 +402,7 @@
 }
 
 [data-lens-bloom] .lb-name {
-  font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   color: #ffffff;
   font-size: clamp(1.75rem, 2.8vw, 2.75rem);
   line-height: 1.02;
@@ -442,7 +447,7 @@
 [data-lens-bloom] .lb-counter {
   position: relative;
   z-index: 2;
-  font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   font-size: clamp(1.5rem, 2.2vw, 2.1rem);
   line-height: 1;
   color: #ffffff;
@@ -465,7 +470,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-family: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
   font-size: 10px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -533,6 +538,14 @@
   transform: translate3d(0, -4px, 0);
 }
 
+
+/* Brand label style (League Spartan, as on the Design Forge business card) */
+.brand-label {
+  font-family: 'League Spartan', 'Poppins', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
 
 /* ------------------------------------------------------------------------
  * Editorial reset: one typeface, flat white surfaces, no lift or glow.

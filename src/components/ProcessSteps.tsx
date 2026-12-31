@@ -16,7 +16,7 @@ export const ProcessSteps: React.FC<{ onStartProject: () => void }> = ({ onStart
       <Reveal>
         <div className="mb-12 lg:mb-16 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
           <div className="lg:col-span-7">
-            <p className="text-[13px] font-medium uppercase tracking-[0.12em] text-[#901a1d]">
+            <p className="brand-label text-[13px] text-[#901a1d]">
               How we work
             </p>
             <h2

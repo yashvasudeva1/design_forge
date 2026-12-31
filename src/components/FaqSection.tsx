@@ -27,7 +27,7 @@ export const FaqSection: React.FC = () => {
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6 border-t border-[var(--border)] pt-12">
           <div>
-            <p className="text-[13px] font-medium uppercase tracking-[0.12em] text-[#901a1d]">
+            <p className="brand-label text-[13px] text-[#901a1d]">
               Ask Us Anything
             </p>
             <h2

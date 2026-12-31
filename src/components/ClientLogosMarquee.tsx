@@ -61,7 +61,7 @@ export const ClientLogosMarquee: React.FC = () => (
     <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
       <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
         <div>
-          <p className="text-[13px] font-medium uppercase tracking-[0.12em] text-[#901a1d]">Clients</p>
+          <p className="brand-label text-[13px] text-[#901a1d]">Clients</p>
           <h2 className="mt-2 font-display text-[clamp(30px,3.8vw,52px)] leading-[0.98] tracking-[-0.03em] text-[var(--foreground)]">
             Trusted by brands{' '}
             <span className="">and institutions.</span>

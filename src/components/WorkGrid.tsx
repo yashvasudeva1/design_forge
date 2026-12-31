@@ -35,10 +35,10 @@ export const WorkGrid: React.FC<WorkGridProps> = ({ projects, onSelectProject, o
               />
             </div>
             <div className="mt-4 flex items-baseline justify-between gap-4">
-              <h3 className="font-display text-[20px] sm:text-[22px] tracking-[-0.015em] text-[var(--foreground)]">
+              <h3 className="font-display text-[24px] sm:text-[28px] leading-none text-[var(--foreground)]">
                 {project.title}
               </h3>
-              <span className="shrink-0 text-[14px] text-[var(--muted-foreground)]">{project.category}</span>
+              <span className="shrink-0 brand-label text-[12px] text-[#901a1d]">{project.category}</span>
             </div>
             <p className="mt-1 text-[15px] leading-[1.55] text-[var(--muted-foreground)]">
               {project.client}

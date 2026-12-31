@@ -28,7 +28,7 @@ export const AboutPage: React.FC<{
       <section className="pt-10 pb-12 sm:pt-14 lg:pb-16">
         <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <Reveal>
-            <p className="text-[13px] font-medium uppercase tracking-[0.12em] text-[#901a1d] mb-3">
+            <p className="brand-label text-[13px] text-[#901a1d] mb-3">
               The Studio · Delhi, India
             </p>
             <h1 className="font-display text-[clamp(48px,7.8vw,116px)] leading-[0.92] tracking-[-0.035em] text-[var(--foreground)] max-w-[1200px]">
@@ -70,7 +70,7 @@ export const AboutPage: React.FC<{
           {/* Left 6 Columns: Our Story Card + 4-Metric Strip */}
           <div className="lg:col-span-6 flex flex-col gap-6">
             <div className="rounded-none border border-[var(--border)] updraft-card-surface p-7 sm:p-10">
-              <p className="text-[13px] font-medium uppercase tracking-[0.12em] text-[#901a1d]">
+              <p className="brand-label text-[13px] text-[#901a1d]">
                 Our Story
               </p>
 
@@ -150,7 +150,7 @@ export const AboutPage: React.FC<{
         <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-6 border-t border-[var(--border)] pt-12">
             <div>
-              <p className="text-[13px] font-medium uppercase tracking-[0.12em] text-[#901a1d]">
+              <p className="brand-label text-[13px] text-[#901a1d]">
                 Our Values
               </p>
               <h2 className="mt-3 font-display text-[clamp(36px,4.8vw,72px)] leading-[0.95] tracking-[-0.03em] text-[var(--foreground)]">
@@ -212,7 +212,7 @@ export const ServicesPage: React.FC<{
       <section className="pt-10 pb-12 sm:pt-14 lg:pb-16">
         <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <Reveal>
-            <p className="text-[13px] font-medium uppercase tracking-[0.12em] text-[#901a1d] mb-3">
+            <p className="brand-label text-[13px] text-[#901a1d] mb-3">
               One Studio, Six Disciplines
             </p>
             <h1 className="font-display text-[clamp(46px,7.5vw,112px)] leading-[0.92] tracking-[-0.035em] text-[var(--foreground)] max-w-[1240px]">
@@ -447,7 +447,7 @@ export const ContactPage: React.FC<{
       <section className="pt-10 pb-12 sm:pt-14 lg:pb-16">
         <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <Reveal>
-            <p className="text-[13px] font-medium uppercase tracking-[0.12em] text-[#901a1d] mb-3">
+            <p className="brand-label text-[13px] text-[#901a1d] mb-3">
               Direct Studio Intake · Delhi &amp; Worldwide
             </p>
             <h1 className="font-display text-[clamp(48px,7.8vw,116px)] leading-[0.92] tracking-[-0.035em] text-[var(--foreground)] max-w-[1200px]">
@@ -478,7 +478,7 @@ export const ContactPage: React.FC<{
         <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
           {/* Left 7 Columns: Validated Project Brief Form in Rounded-3xl Contour Card */}
           <div className="lg:col-span-7 rounded-none border border-[var(--border)] updraft-card-surface p-7 sm:p-10">
-            <p className="text-[13px] font-medium uppercase tracking-[0.12em] text-[#901a1d]">
+            <p className="brand-label text-[13px] text-[#901a1d]">
               Commission Intake
             </p>
             <h2 className="mt-2 font-display text-3xl sm:text-4xl text-[var(--foreground)]">

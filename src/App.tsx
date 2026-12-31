@@ -7,6 +7,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { Navbar } from './components/Navbar';
 import { ProcessSteps } from './components/ProcessSteps';
 import { WorkGrid } from './components/WorkGrid';
+import { BrandHero } from './components/BrandHero';
 import { CaseStudyPage, CASE_STUDY_PROJECTS } from './components/CaseStudyPage';
 import { ClientLogosMarquee } from './components/ClientLogosMarquee';
 import { ProjectModal } from './components/ProjectModal';
@@ -156,35 +157,12 @@ export default function App() {
         <main key={currentPage} className="animate-page-enter">
           {currentPage === '/' && (
             <>
-              {/* Intro: one plain statement, then the work. */}
-              <section aria-label="Design Forge studio introduction" className="pt-16 sm:pt-24 lg:pt-32 pb-14 lg:pb-20">
-                <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
-                  <h1 className="max-w-[1150px] font-display text-[clamp(38px,5.6vw,88px)] leading-[1.03] tracking-[-0.035em] text-[var(--foreground)]">
-                    We design logos, brand identities and print for businesses that care how they look.
-                  </h1>
-                  <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-[15px]">
-                    <span className="text-[var(--muted-foreground)]">Independent design studio · Delhi, India</span>
-                    <a
-                      href="#work"
-                      className="text-[var(--foreground)] underline underline-offset-4 decoration-[1px] hover:text-[#901a1d]"
-                    >
-                      See the work
-                    </a>
-                    <button
-                      type="button"
-                      onClick={() => handleStartProject('Brand Identity')}
-                      className="text-[#901a1d] font-medium hover:text-[var(--foreground)] cursor-pointer"
-                    >
-                      Start a project →
-                    </button>
-                  </div>
-                </div>
-              </section>
+              <BrandHero onStartProject={() => handleStartProject('Brand Identity')} />
 
-              <section id="work" aria-labelledby="work-title" className="scroll-mt-20 pb-20 lg:pb-28">
+              <section id="work" aria-labelledby="work-title" className="scroll-mt-20 pt-16 lg:pt-24 pb-20 lg:pb-28">
                 <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
                   <div className="mb-8 flex items-baseline justify-between gap-6 border-t border-[var(--border)] pt-6">
-                    <h2 id="work-title" className="font-display text-[22px] tracking-[-0.015em] text-[var(--foreground)]">
+                    <h2 id="work-title" className="font-display text-[clamp(40px,5vw,72px)] leading-[0.95] text-[var(--foreground)]">
                       Selected work
                     </h2>
                     <a
@@ -225,7 +203,7 @@ export default function App() {
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
                       {/* Left 3 Columns: Editorial Kicker */}
                       <div className="lg:col-span-3">
-                        <h2 className="font-display text-[22px] tracking-[-0.015em] text-[var(--foreground)]">
+                        <h2 className="font-display text-[clamp(40px,5vw,72px)] leading-[0.95] text-[var(--foreground)]">
                           Approach
                         </h2>
                       </div>
@@ -281,7 +259,7 @@ export default function App() {
                   <Reveal>
                     <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
                       <div>
-                        <p className="text-[13px] font-medium uppercase tracking-[0.12em] text-[#901a1d]">
+                        <p className="brand-label text-[13px] text-[#901a1d]">
                           Client Voices
                         </p>
                         <h2 className="mt-2 font-display text-[clamp(36px,4.6vw,68px)] leading-[0.95] tracking-[-0.03em] text-[var(--foreground)]">
