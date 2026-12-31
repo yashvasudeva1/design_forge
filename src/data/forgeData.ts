@@ -20,6 +20,17 @@ export interface ForgeProject {
   };
   specimenCode: string;
   featured?: boolean;
+  /**
+   * Projects with a caseStudy get their own page at /work/<slug>.
+   * brief and outcome are optional: write them in your own words (what the
+   * client asked for, and what changed after launch) and they appear on the
+   * page. Leave them out and those sections are simply not shown.
+   */
+  caseStudy?: {
+    slug: string;
+    brief?: string;
+    outcome?: string;
+  };
 }
 
 export interface ForgeService {
@@ -76,7 +87,7 @@ export const STUDIO_METRICS = [
   { value: '150+', label: 'Projects Delivered' },
   { value: '95%', label: 'Client Retention' },
   { value: '6+', label: 'Years Active' },
-  { value: '4.5★', label: 'Average Rating' },
+  { value: '6', label: 'Design Disciplines' },
 ];
 
 export const PROJECT_CATEGORIES: ProjectCategory[] = [
@@ -98,7 +109,7 @@ export const FORGE_PROJECTS: ForgeProject[] = [
     originalImage: 'https://res.cloudinary.com/dfxvrqxkh/image/upload/f_auto,q_auto,w_800/v1770141043/Elysium_Logo_1_l5lcjr.png',
     client: 'Elysium',
     duration: '1 week',
-    desc: 'Swiss-discipline logo system with industrial clarity and modern appeal.',
+    desc: 'A clear, modern logo system for Elysium, delivered with full brand guidelines.',
     what: [
       'Brand discovery session',
       'Multiple concepts refined',
@@ -108,6 +119,7 @@ export const FORGE_PROJECTS: ForgeProject[] = [
     aspect: 'tall',
     palette: { bg: "#901A1D", fg: "#FFFFFF", accent: "#000000" },
     specimenCode: 'DF-08 · ELYSIUM',
+    caseStudy: { slug: 'elysium' },
     featured: true,
   },
   {
@@ -120,7 +132,7 @@ export const FORGE_PROJECTS: ForgeProject[] = [
     originalImage: 'https://res.cloudinary.com/dfxvrqxkh/image/upload/f_auto,q_auto,w_700/v1772372786/7_afa8xi.png',
     client: 'Oh Wow Gifts',
     duration: '3 days',
-    desc: 'Distinctive botanical circular logo mark for a personalized gifting brand on outdoor signage.',
+    desc: 'A circular botanical logo for a personalised gifting brand, built to hold up on outdoor signage.',
     what: [
       'Unique visual identity',
       'Memorable botanical mark',
@@ -142,7 +154,7 @@ export const FORGE_PROJECTS: ForgeProject[] = [
     originalImage: 'https://res.cloudinary.com/dfxvrqxkh/image/upload/f_auto,q_auto,w_800/v1770141045/tshirt_designs_2_ylervv.png',
     client: 'Namespace BPIT',
     duration: '1 week',
-    desc: 'Original streetwear apparel graphics with 3D isometric cube illustrations for a tech community collective.',
+    desc: 'Apparel graphics for a student tech community, built around isometric cube illustrations.',
     what: [
       'Original vector illustrations',
       'Screen-print ready master files',
@@ -164,7 +176,7 @@ export const FORGE_PROJECTS: ForgeProject[] = [
     originalImage: 'https://res.cloudinary.com/dfxvrqxkh/image/upload/f_auto,q_auto,w_700/v1772371218/Untitled_design_23_t4txfw.jpg',
     client: 'Rotaract District 3012',
     duration: '2 days',
-    desc: 'Vibrant Instagram story creative for the Ganesh Chaturthi celebrations across district chapters.',
+    desc: 'An Instagram story for Rotaract District 3012’s Ganesh Chaturthi celebrations.',
     what: [
       'Social-first visual design',
       'Traditional illustration & typography',
@@ -186,7 +198,7 @@ export const FORGE_PROJECTS: ForgeProject[] = [
     originalImage: '/assets/PHOTOWALK.png',
     client: 'Opticlick',
     duration: '3 days',
-    desc: 'Monochromatic architectural event poster for the Opticlick Safdurjung Tomb photowalk finale.',
+    desc: 'A black-and-white event poster for Opticlick’s photowalk at Safdurjung Tomb.',
     what: [
       'Architectural visual treatment',
       'Typographic event hierarchy',
@@ -208,7 +220,7 @@ export const FORGE_PROJECTS: ForgeProject[] = [
     originalImage: 'https://res.cloudinary.com/dfxvrqxkh/image/upload/f_auto,q_auto,w_800/v1770141509/Cirola_Front_1_qxbppt.jpg',
     client: 'Ciróla',
     duration: '4 days',
-    desc: 'Tactile fresh-produce commercial pamphlet with compelling photography and brand consistency.',
+    desc: 'A product pamphlet for Ciróla’s fresh produce, with photography-led layouts in the brand’s style.',
     what: [
       'Strong visual narrative',
       'Brand element integration',
@@ -218,6 +230,7 @@ export const FORGE_PROJECTS: ForgeProject[] = [
     aspect: 'tall',
     palette: { bg: "#0D0D0D", fg: "#FFFFFF", accent: "#901A1D" },
     specimenCode: 'DF-10 · CIROLA',
+    caseStudy: { slug: 'cirola' },
     featured: true,
   },
   {
@@ -230,7 +243,7 @@ export const FORGE_PROJECTS: ForgeProject[] = [
     originalImage: 'https://res.cloudinary.com/dfxvrqxkh/image/upload/f_auto,q_auto,w_800/v1770141643/AGGARWAL_LIVING_cjuq9v.jpg',
     client: 'Aggarwal Living',
     duration: '3 days',
-    desc: 'Premium living hospitality stationery and brand cards on polished marble surface.',
+    desc: 'Stationery and brand cards for Aggarwal Living’s student residences.',
     what: [
       'Stationery identity system',
       'Distance-readable typography',
@@ -252,7 +265,7 @@ export const FORGE_PROJECTS: ForgeProject[] = [
     originalImage: 'https://res.cloudinary.com/dfxvrqxkh/image/upload/f_auto,q_auto,w_800/v1770141643/AGGARWAL_LIVING_cjuq9v.jpg',
     client: 'Aggarwal Living',
     duration: '2 weeks',
-    desc: 'Large-scale reception lobby mural featuring modular jigsaw puzzle illustrations of student living amenities.',
+    desc: 'A reception mural for Aggarwal Living that shows the residence’s amenities as interlocking puzzle pieces.',
     what: [
       'Environmental graphics & spatial layout',
       '16 custom amenity vector puzzle illustrations',
@@ -262,6 +275,7 @@ export const FORGE_PROJECTS: ForgeProject[] = [
     aspect: 'wide',
     palette: { bg: "#0D0D0D", fg: "#FFFFFF", accent: "#901A1D" },
     specimenCode: 'DF-26 · AGGARWAL MURAL',
+    caseStudy: { slug: 'aggarwal-living-mural' },
     featured: true,
   },
   {
@@ -274,7 +288,7 @@ export const FORGE_PROJECTS: ForgeProject[] = [
     originalImage: 'https://res.cloudinary.com/dfxvrqxkh/image/upload/f_auto,q_auto,w_800/v1770727329/Darima_1_vqnl6a.jpg',
     client: 'Darima Cheese',
     duration: '1 week',
-    desc: 'Artisanal cheese marketing flyer held in hands reflecting handcrafted gourmet values.',
+    desc: 'A marketing flyer for Darima’s artisanal cheese, designed to feel handmade and premium.',
     what: [
       'Full promotional flyer design',
       'Color & typography hierarchy',
@@ -284,6 +298,7 @@ export const FORGE_PROJECTS: ForgeProject[] = [
     aspect: 'tall',
     palette: { bg: "#FFFFFF", fg: "#000000", accent: "#901A1D" },
     specimenCode: 'DF-12 · DARIMA',
+    caseStudy: { slug: 'darima-cheese' },
     featured: true,
   },
   {
@@ -296,7 +311,7 @@ export const FORGE_PROJECTS: ForgeProject[] = [
     originalImage: 'https://res.cloudinary.com/dfxvrqxkh/image/upload/f_auto,q_auto,w_700/v1770141057/Peace_1_qge5wo.jpg',
     client: 'Mental Health Initiative',
     duration: '2 days',
-    desc: 'Mental health stationery flyer with bold circular typography and red envelope presentation.',
+    desc: 'A mental health flyer built around bold circular typography.',
     what: [
       'Conceptual visual narrative',
       'Iconography & typographic balance',
@@ -317,7 +332,7 @@ export const FORGE_PROJECTS: ForgeProject[] = [
     originalImage: 'https://res.cloudinary.com/dfxvrqxkh/image/upload/f_auto,q_auto,w_700/v1770141054/Orange_Blue_and_Yellow_Minimal_Geometry_Landscape_University_Research_Poster_z9rcfh.jpg',
     client: 'BPIT Research',
     duration: '5 days',
-    desc: 'Academic research poster on quantum cybersecurity, encryption, and QKD protocols in a sleek gallery frame.',
+    desc: 'An academic poster explaining quantum cybersecurity and QKD protocols for BPIT Research.',
     what: [
       'Quantum cybersecurity data visualization',
       'Comparative matrix design',
@@ -338,7 +353,7 @@ export const FORGE_PROJECTS: ForgeProject[] = [
     originalImage: 'https://res.cloudinary.com/dfxvrqxkh/image/upload/f_auto,q_auto,w_700/v1772372772/tips_to_tackle_lack_of_education_zvpwkq.jpg',
     client: 'S.D. Public School',
     duration: '2 days',
-    desc: 'Civic educational infographic poster in wooden frame with clear visual hierarchy and instructional infographics.',
+    desc: 'An educational poster for S.D. Public School with a clear, step-by-step layout.',
     what: [
       'Impactful awareness design',
       'Clear message hierarchy',
@@ -355,7 +370,7 @@ export const QUEST_PRESETS: QuestPreset[] = [
   {
     id: 'identity-marks',
     title: 'Brand identity & logo systems',
-    description: 'Swiss-discipline vector marks, monograms, apparel graphics, and brand guidelines built to endure.',
+    description: 'Logos, monograms, apparel graphics and brand guidelines.',
     commandQuery: 'Logos & Brand Identity Systems',
     categories: ['Logos', 'Branding'],
     highlightIds: [8, 5, 15, 26],
@@ -363,7 +378,7 @@ export const QUEST_PRESETS: QuestPreset[] = [
   {
     id: 'print-tactile',
     title: 'Tactile print, collateral & posters',
-    description: 'Artisanal cheese pamphlets, hospitality stationery, academic posters, and framed civic infographics.',
+    description: 'Pamphlets, stationery, posters and infographics made for print.',
     commandQuery: 'Print Collateral, Signage & Posters',
     categories: ['Print'],
     highlightIds: [10, 11, 12, 3, 9, 20],
@@ -371,7 +386,7 @@ export const QUEST_PRESETS: QuestPreset[] = [
   {
     id: 'digital-editorial',
     title: 'Digital systems & photowalk campaigns',
-    description: 'High-retention social carousels, photowalk event campaigns, and festival stories.',
+    description: 'Social posts, event campaigns and festival stories.',
     commandQuery: 'Digital Social & Campaigns',
     categories: ['Digital'],
     highlightIds: [2, 6],
@@ -534,18 +549,6 @@ export const PROCESS_STEPS: ProcessStep[] = [
 
 export const CLIENT_TESTIMONIALS: ClientTestimonial[] = [
   {
-    id: 'voice-1',
-    quote:
-      'Absolutely thrilled with the service! The team was professional, creative and attentive to every detail. They delivered ahead of time and even the smallest changes were made happily. Highly recommend their work to anyone looking for unique and high quality designs.',
-    likedMost:
-      'Absolutely thrilled with the service! The team was professional, creative and attentive to every detail. They delivered ahead of time and even the smallest changes were made happily.',
-    feedback:
-      'Highly recommend their work to anyone looking for unique and high quality designs',
-    company: 'Private Client',
-    role: 'Logo Design',
-    rating: 5,
-  },
-  {
     id: 'voice-2',
     quote:
       'Couldn’t see any difficulty while coordinating with work, everything seems perfectly. Loved everything about the process.',
@@ -554,16 +557,6 @@ export const CLIENT_TESTIMONIALS: ClientTestimonial[] = [
       'Couldn’t see any difficulty while coordinating with work, everything seems perfectly.',
     company: 'Namespace BPIT',
     role: 'Brand Coordination',
-    rating: 5,
-  },
-  {
-    id: 'voice-3',
-    quote:
-      'Discipline and commitment at the highest level. Everything was delivered to perfection.',
-    likedMost: 'Discipline and commitment',
-    feedback: 'Everything is perfect.',
-    company: 'Private Client',
-    role: 'Design Consultancy',
     rating: 5,
   },
   {
@@ -587,6 +580,28 @@ export const CLIENT_TESTIMONIALS: ClientTestimonial[] = [
     role: 'Poster & Visual Identity',
     rating: 5,
   },
+  {
+    id: 'voice-1',
+    quote:
+      'Absolutely thrilled with the service! The team was professional, creative and attentive to every detail. They delivered ahead of time and even the smallest changes were made happily. Highly recommend their work to anyone looking for unique and high quality designs.',
+    likedMost:
+      'Absolutely thrilled with the service! The team was professional, creative and attentive to every detail. They delivered ahead of time and even the smallest changes were made happily.',
+    feedback:
+      'Highly recommend their work to anyone looking for unique and high quality designs',
+    company: 'Private Client',
+    role: 'Logo Design',
+    rating: 5,
+  },
+  {
+    id: 'voice-3',
+    quote:
+      'Discipline and commitment at the highest level. Everything was delivered to perfection.',
+    likedMost: 'Discipline and commitment',
+    feedback: 'Everything is perfect.',
+    company: 'Private Client',
+    role: 'Design Consultancy',
+    rating: 5,
+  },
 ];
 
 export const FAQ_ITEMS: FaqItem[] = [
@@ -594,16 +609,16 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'what-is-df',
     question: 'What is Design Forge?',
     answer: [
-      'Design Forge is a Delhi-based visual identity and graphic design studio founded on a simple belief: great design is forged, not found. Like skilled blacksmiths transforming raw metal into refined masterpieces, we take your ideas and shape them into logos, brand identities, print collateral, and digital experiences built to last.',
-      'Over 6+ active years, we have delivered 150+ projects with a 95% client retention rate and a 4.5★ average client rating.',
+      'Design Forge is an independent visual identity and graphic design studio in Delhi, India. We design logos, brand identities, print collateral, social media and UI/UX, and we build every project from research rather than templates.',
+      'Over 6+ active years, we have delivered 150+ projects with a 95% client retention rate.',
     ],
   },
   {
     id: 'how-different',
     question: 'How is Design Forge different from template agencies or crowd platforms?',
     answer: [
-      'Template marketplaces hand you generic marks anyone can generate before lunch. Knowing which visual direction carries authority - and why - requires human judgement.',
-      'Every Design Forge identity is built from primary research, custom vector geometry, and optical refinement tailored to your specific market and medium.',
+      'Template sites sell the same marks to everyone. Choosing the right direction for your business takes research and judgement.',
+      'Every Design Forge identity starts with research into your market, then custom drawing and careful refinement until it works in print and on screen.',
     ],
   },
   {
@@ -641,14 +656,19 @@ export const FAQ_ITEMS: FaqItem[] = [
     question: 'Where are you based, and what are your working hours?',
     answer: [
       'We are based in Delhi, India, working with startups, institutions, and modern businesses worldwide. Studio hours are Monday - Friday (9:00 AM - 6:00 PM IST) and Saturday (10:00 AM - 2:00 PM IST).',
-      'You can reach the studio directly at designforge250@gmail.com or via phone at +91 93183 78900, +91 99106 95553, and +91 83687 63677.',
+      'You can reach the studio at designforge250@gmail.com or +91 93183 78900.',
     ],
   },
 ];
 
 export const CONTACT_INFO = {
   email: 'designforge250@gmail.com',
-  phones: ['+91 93183 78900', '+91 99106 95553', '+91 83687 63677'],
+  // One studio line keeps contact simple. Swap email for a hello@ address on
+  // your own domain when you have one; every page reads it from here.
+  phone: '+91 93183 78900',
+  // "Book a call" link. Replace with a Calendly / Cal.com link if you set one up.
+  callLink:
+    'mailto:designforge250@gmail.com?subject=Discovery%20call%20with%20Design%20Forge&body=Hi%20Design%20Forge%2C%20I%27d%20like%20to%20book%20a%2020-minute%20call.%20Times%20that%20suit%20me%3A%20',
   location: 'Delhi, India',
   responseTime: '24-48 hours',
   workingHours: [

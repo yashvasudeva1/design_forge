@@ -5,13 +5,14 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import { Navbar, ForgeMark } from './components/Navbar';
-import { ProcessDeck } from './components/ProcessDeck';
+import { ProcessSteps } from './components/ProcessSteps';
+import { CaseStudyPage, CASE_STUDY_PROJECTS } from './components/CaseStudyPage';
 import { ClientLogosMarquee } from './components/ClientLogosMarquee';
 import { ProjectModal } from './components/ProjectModal';
 import { BriefModal } from './components/BriefModal';
 import LogoParticle from './components/LogoParticle';
 import { motion } from 'motion/react';
-import { TroveFooter, PageRoute } from './components/TroveFooter';
+import { TroveFooter, PageRoute, StaticRoute } from './components/TroveFooter';
 import { Reveal } from './components/Reveal';
 import {
   AboutPage,
@@ -29,6 +30,10 @@ import { ArrowUpRight } from 'lucide-react';
 
 function resolvePathToRoute(pathname: string): PageRoute {
   const clean = pathname.replace(/\/+$/, '') || '/';
+  const work = clean.match(/^\/work\/([a-z0-9-]+)$/);
+  if (work && CASE_STUDY_PROJECTS.some((p) => p.caseStudy?.slug === work[1])) {
+    return clean as PageRoute;
+  }
   if (
     clean === '/' ||
     clean === '/about' ||
@@ -59,20 +64,6 @@ const COLUMN_OFFSETS = [
   'lg:mt-0',
 ];
 
-const CARD_HEIGHTS: Record<number, string> = {
-  8: 'h-[340px] sm:h-[370px]',
-  6: 'h-[350px] sm:h-[380px]',
-  9: 'h-[300px] sm:h-[320px]',
-  10: 'h-[350px] sm:h-[380px]',
-  20: 'h-[310px] sm:h-[330px]',
-  11: 'h-[300px] sm:h-[320px]',
-  15: 'h-[320px] sm:h-[350px]',
-  5: 'h-[340px] sm:h-[370px]',
-  12: 'h-[340px] sm:h-[370px]',
-  2: 'h-[310px] sm:h-[330px]',
-  3: 'h-[310px] sm:h-[330px]',
-  26: 'h-[320px] sm:h-[350px]',
-};
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<PageRoute>(() =>
@@ -102,7 +93,7 @@ export default function App() {
   }, [isDark]);
 
   useEffect(() => {
-    const titles: Record<PageRoute, string> = {
+    const titles: Record<StaticRoute, string> = {
       '/': 'Design Forge: Logo & Brand Identity Design Studio in Delhi',
       '/about': 'About Design Forge: Delhi Graphic Design Studio',
       '/services': 'Design Services: Logo, Brand Identity, UI/UX & Print | Design Forge',
@@ -111,7 +102,10 @@ export default function App() {
       '/terms': 'Terms of Service | Design Forge',
       '/privacy': 'Privacy Policy | Design Forge',
     };
-    document.title = titles[currentPage] || titles['/'];
+    const caseStudy = CASE_STUDY_PROJECTS.find((p) => `/work/${p.caseStudy?.slug}` === currentPage);
+    document.title = caseStudy
+      ? `${caseStudy.title} for ${caseStudy.client}: Case Study | Design Forge`
+      : titles[currentPage as StaticRoute] || titles['/'];
 
     // Keep the canonical URL in step with in-app navigation. Each route's full
     // SEO tags are written into its own HTML file at build time
@@ -197,9 +191,9 @@ export default function App() {
                       <Reveal delay={90}>
                         <p className="mt-6 max-w-[540px] text-[17px] sm:text-[19px] leading-[1.55] text-[var(--muted-foreground)]">
                           <span className="text-[var(--foreground)] font-semibold">
-                            Visual identity, tempered with creative fire and precision.
+                            Logos, brand identities, print and digital design.
                           </span>{' '}
-                          Design Forge is a Delhi graphic design studio shaping unmistakable logos, cohesive brand systems, tactile print collateral, and digital experiences built to last.
+                          Design Forge is an independent studio in Delhi. We build every brand from research up, so it works everywhere it appears.
                         </p>
 
                         <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -232,7 +226,7 @@ export default function App() {
                           <span>·</span>
                           <span>No templates. Just craft.</span>
                           <span>·</span>
-                          <span className="text-[#901a1d] font-semibold">10 Curated Works Below</span>
+                          <span className="text-[#901a1d] font-semibold">Selected work below</span>
                         </div>
                       </Reveal>
                     </div>
@@ -278,15 +272,19 @@ export default function App() {
                         className={`flex flex-col gap-4 sm:gap-5 ${COLUMN_OFFSETS[colIdx] || ''}`}
                       >
                         {colProjects.map((project, cardIdx) => {
-                          const heightClass =
-                            CARD_HEIGHTS[project.id] || 'h-[320px] sm:h-[350px]';
+                          // One card size everywhere, so the work reads as one collection.
+                          const heightClass = 'h-[340px] sm:h-[360px]';
                           return (
                             <Reveal
                               key={project.id}
                               delay={colIdx * 70 + cardIdx * 90}
                             >
                               <article
-                                onClick={() => setSelectedProject(project)}
+                                onClick={() =>
+                                  project.caseStudy
+                                    ? handleNavigate(`/work/${project.caseStudy.slug}` as PageRoute)
+                                    : setSelectedProject(project)
+                                }
                                 className={`group relative w-full ${heightClass} rounded-[26px] overflow-hidden border border-[var(--border)] bg-[#141413] shadow-[var(--elev-3)] cursor-pointer select-none transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[var(--elev-5)] hover:border-[#901a1d]/60`}
                               >
                                 <img
@@ -361,19 +359,10 @@ export default function App() {
                       {/* Right 9 Columns: Highlighted Editorial Manifesto */}
                       <div className="lg:col-span-9">
                         <p className="font-display text-[clamp(26px,3.3vw,46px)] leading-[1.22] tracking-[-0.025em] text-[var(--foreground)]">
-                          Template marketplaces hand you generic logos anyone can generate before lunch. We believe{' '}
-                          <span className="updraft-marker font-editorial italic font-normal">
-                            great design is forged, not found.
-                          </span>{' '}
-                          Like skilled blacksmiths transforming raw metal into refined marks, we combine{' '}
-                          <span className="updraft-marker">
-                            creative fire and Swiss precision
-                          </span>{' '}
-                          to build custom vector geometry, tactile print collateral, and cohesive brand systems that{' '}
-                          <span className="font-editorial italic font-normal text-[#901a1d]">
-                            command authority
-                          </span>{' '}
-                          in the real world.
+                          Templates give everyone the same logo. We start from your business instead: research first, then sketches, then a mark refined until it holds up at every size, from a favicon to a shop sign. The result is a brand that looks like{' '}
+                          <span className="text-[var(--foreground)] font-semibold">
+                            you, not a template.
+                          </span>
                         </p>
 
                         {/* Studio Signature Footer with Actual Uploaded Brand Logo Lockup */}
@@ -424,9 +413,7 @@ export default function App() {
               {/* ================================================================
                * SECTION 4: HOW IT WORKS (SCROLL MORPH DECK)
                * ================================================================ */}
-              <ProcessDeck
-                onStartProject={(service) => handleStartProject(service)}
-              />
+              <ProcessSteps onStartProject={() => handleStartProject()} />
 
               {/* ================================================================
                * SECTION 5: CLIENT VOICES (UPDRAFT CONTOUR CARDS)
@@ -443,15 +430,14 @@ export default function App() {
                           Client Voices
                         </p>
                         <h2 className="mt-2 font-display text-[clamp(36px,4.6vw,68px)] leading-[0.95] tracking-[-0.03em] text-[var(--foreground)]">
-                          Enduring partnerships,{' '}
+                          What clients{' '}
                           <span className="font-editorial italic font-normal text-[#901a1d]">
-                            measured
-                          </span>{' '}
-                          in impact.
+                            say.
+                          </span>
                         </h2>
                       </div>
                       <span className="text-[13px] font-medium text-[var(--muted-foreground)]">
-                        95% Client Retention · 5.0★ Verified Reviews
+                        95% of clients come back for more work
                       </span>
                     </div>
                   </Reveal>
@@ -464,7 +450,7 @@ export default function App() {
                           <div>
                             <div className="flex items-center justify-between pb-5 mb-6 border-b border-[var(--border)] text-[12px] font-medium">
                               <span className="text-[var(--muted-foreground)]">
-                                Verified Commission 0{idx + 1}
+                                {item.role}
                               </span>
                               <span
                                 aria-label={`${item.rating} out of 5 stars`}
@@ -480,15 +466,11 @@ export default function App() {
                           <footer className="mt-8 pt-4 border-t border-[var(--border)] flex items-end justify-between gap-4">
                             <div>
                               <div className="text-[var(--foreground)] font-bold text-[15px] sm:text-[16px] tracking-[-0.01em]">
-                                {item.company}
+                                {item.company === 'Private Client' ? 'Private client' : item.company}
                               </div>
-                              <div className="text-[12px] text-[var(--muted-foreground)] mt-0.5">
-                                {item.role}
-                              </div>
+
                             </div>
-                            <span className="font-editorial italic text-[#901a1d] text-sm shrink-0">
-                              Delhi Studio
-                            </span>
+
                           </footer>
                         </blockquote>
                       </Reveal>
@@ -524,6 +506,14 @@ export default function App() {
             <ContactPage initialService={preselectedService} />
           )}
 
+          {currentPage.startsWith('/work/') && (
+            <CaseStudyPage
+              slug={currentPage.slice('/work/'.length)}
+              onNavigate={handleNavigate}
+              onStartProject={(service, note) => handleStartProject(service, note)}
+            />
+          )}
+
           {currentPage === '/terms' && (
             <LegalPage type="terms" onNavigate={handleNavigate} />
           )}
@@ -547,6 +537,10 @@ export default function App() {
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
         onCommissionSimilar={handleCommissionSimilar}
+        onOpenCaseStudy={(slug) => {
+          setSelectedProject(null);
+          handleNavigate(`/work/${slug}` as PageRoute);
+        }}
       />
 
       <BriefModal

@@ -116,7 +116,7 @@ export const FaqSection: React.FC = () => {
                   </div>
                 </div>
                 <span className="text-[12px] font-semibold text-[#901a1d]">
-                  Verified Answer
+                  Answer
                 </span>
               </div>
 

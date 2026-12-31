@@ -38,7 +38,7 @@ const DIST = process.argv[2] || join(ROOT, 'dist');
 // Change this one value (or set SITE_URL in Vercel) when moving to a custom domain.
 const SITE = (process.env.SITE_URL || 'https://the-design-forge.vercel.app').replace(/\/+$/, '');
 const BRAND = 'Design Forge';
-const OG_IMAGE = `${SITE}/assets/aistudio/chatgpt_image_8bcc7940.png`;
+const OG_IMAGE = `${SITE}/assets/og/design-forge-share.jpg`;
 const LOGO = `${SITE}/assets/aistudio/Design_Forge_Brand_Kit_tight.png`;
 const TODAY = new Date().toISOString().slice(0, 10);
 
@@ -132,6 +132,23 @@ const ROUTES = [
   },
 ];
 
+// Case study pages, one per project with a caseStudy entry in forgeData.ts.
+const CASE_STUDIES = FORGE_PROJECTS.filter((p) => p.caseStudy);
+const SERVICE_FOR_CATEGORY = { Logos: 'Logo Design', Branding: 'Brand Identity', Digital: 'Social Media Design', Print: 'Poster & Print' };
+for (const p of CASE_STUDIES) {
+  ROUTES.push({
+    path: `/work/${p.caseStudy.slug}`,
+    name: p.title,
+    title: `${p.title} for ${p.client}: Case Study | Design Forge`,
+    description: `${p.desc} ${SERVICE_FOR_CATEGORY[p.category]} by Design Forge, Delhi, delivered in ${p.duration}.`.slice(0, 300),
+    type: 'WebPage',
+    priority: '0.7',
+    changefreq: 'monthly',
+    project: p,
+    image: abs(p.mockupPath || p.image),
+  });
+}
+
 // ------------------------------------------------------- structured data
 const organization = {
   '@type': ['Organization', 'ProfessionalService'],
@@ -145,7 +162,7 @@ const organization = {
   description:
     'Design Forge is a Delhi-based visual identity and graphic design studio creating logos, brand identity systems, print collateral, social media design and UI/UX for startups, institutions and businesses.',
   email: CONTACT_INFO.email,
-  telephone: CONTACT_INFO.phones[0],
+  telephone: CONTACT_INFO.phone,
   founder: { '@id': FOUNDER_ID },
   address: {
     '@type': 'PostalAddress',
@@ -177,14 +194,14 @@ const organization = {
     },
     { '@type': 'OpeningHoursSpecification', dayOfWeek: 'Saturday', opens: '10:00', closes: '14:00' },
   ],
-  contactPoint: CONTACT_INFO.phones.map((p) => ({
+  contactPoint: {
     '@type': 'ContactPoint',
-    telephone: p,
+    telephone: CONTACT_INFO.phone,
     email: CONTACT_INFO.email,
     contactType: 'customer service',
     areaServed: 'IN',
     availableLanguage: ['en', 'hi'],
-  })),
+  },
   makesOffer: FORGE_SERVICES.map((s) => ({
     '@type': 'Offer',
     itemOffered: {
@@ -239,9 +256,28 @@ function pageGraph(route) {
       '@id': `${pageUrl}#breadcrumb`,
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
-        { '@type': 'ListItem', position: 2, name: route.name, item: pageUrl },
+        ...(route.project
+          ? [{ '@type': 'ListItem', position: 2, name: 'Portfolio', item: `${SITE}/portfolio` }]
+          : []),
+        { '@type': 'ListItem', position: route.project ? 3 : 2, name: route.name, item: pageUrl },
       ],
     });
+  }
+
+  if (route.project) {
+    const p = route.project;
+    page.primaryImageOfPage = { '@type': 'ImageObject', url: route.image };
+    page.mainEntity = {
+      '@type': 'CreativeWork',
+      '@id': `${pageUrl}#work`,
+      name: p.title,
+      genre: SERVICE_FOR_CATEGORY[p.category],
+      description: p.desc,
+      image: route.image,
+      creator: { '@id': ORG_ID },
+      sourceOrganization: { '@type': 'Organization', name: p.client },
+      ...(p.caseStudy.brief ? { abstract: p.caseStudy.brief } : {}),
+    };
   }
 
   if (route.path === '/services') {
@@ -300,7 +336,7 @@ function pageGraph(route) {
 }
 
 // ---------------------------------------------------------- page bodies
-const NAV = ROUTES.filter((r) => !['/terms', '/privacy'].includes(r.path));
+const NAV = ROUTES.filter((r) => !['/terms', '/privacy'].includes(r.path) && !r.project);
 
 const header = () => `
 <header>
@@ -314,7 +350,7 @@ const footer = () => `
   <p>${esc(BRAND)} is a graphic design studio based in ${esc(CONTACT_INFO.location)}, working with clients worldwide. We reply to every brief within ${esc(CONTACT_INFO.responseTime)}.</p>
   <ul>
     <li>Email: <a href="mailto:${esc(CONTACT_INFO.email)}">${esc(CONTACT_INFO.email)}</a></li>
-    ${CONTACT_INFO.phones.map((p) => `<li>Phone: <a href="tel:${esc(telHref(p))}">${esc(p)}</a></li>`).join('')}
+    <li>Phone: <a href="tel:${esc(telHref(CONTACT_INFO.phone))}">${esc(CONTACT_INFO.phone)}</a></li>
     ${CONTACT_INFO.workingHours.map((h) => `<li>${esc(h.day)}: ${esc(h.hours)}${h.hours === 'Closed' ? '' : ' IST'}</li>`).join('')}
   </ul>
   <p><a href="/terms">Terms of Service</a> · <a href="/privacy">Privacy Policy</a></p>
@@ -322,7 +358,7 @@ const footer = () => `
 
 const projectCard = (p) => `
 <article>
-  <h3>${esc(p.title)}</h3>
+  <h3>${p.caseStudy ? `<a href="/work/${esc(p.caseStudy.slug)}">${esc(p.title)}</a>` : esc(p.title)}</h3>
   <p>${esc(p.category)} · Client: ${esc(p.client)} · ${esc(p.duration)}</p>
   <img src="${esc(encodeURI(p.image))}" alt="${esc(`${p.title}, ${p.category.toLowerCase()} design by Design Forge for ${p.client}`)}" loading="lazy" width="600" height="600" />
   <p>${esc(p.desc)}</p>
@@ -366,7 +402,7 @@ const FEATURED_IDS = [8, 26, 6, 9, 10, 20, 11, 15, 5, 12];
 const BODIES = {
   '/': () => `
 <h1>We forge brands that ignite and endure.</h1>
-<p><strong>Visual identity, tempered with creative fire and precision.</strong> Design Forge is a Delhi graphic design studio shaping unmistakable logos, cohesive brand systems, tactile print collateral, and digital experiences built to last.</p>
+<p><strong>Logos, brand identities, print and digital design.</strong> Design Forge is an independent studio in Delhi. We build every brand from research up, so it works everywhere it appears.</p>
 <p><a href="/contact">Start a project</a> · <a href="/portfolio">See the portfolio</a></p>
 ${metrics()}
 <section>
@@ -374,9 +410,10 @@ ${metrics()}
   ${FEATURED_IDS.map((id) => FORGE_PROJECTS.find((p) => p.id === id)).filter(Boolean).map(projectCard).join('')}
   <p><a href="/portfolio">View all ${FORGE_PROJECTS.length} projects</a></p>
 </section>
+${caseStudyList()}
 <section>
   <h2>What we believe</h2>
-  <p>Template marketplaces hand you generic logos anyone can generate before lunch. We believe great design is forged, not found. Like skilled blacksmiths transforming raw metal into refined marks, we combine creative fire and Swiss precision to build custom vector geometry, tactile print collateral, and cohesive brand systems that command authority in the real world.</p>
+  <p>Templates give everyone the same logo. We start from your business instead: research first, then sketches, then a mark refined until it holds up at every size, from a favicon to a shop sign. The result is a brand that looks like you, not a template.</p>
 </section>
 <section>
   <h2>Design services</h2>
@@ -387,7 +424,8 @@ ${testimonials()}`,
 
   '/portfolio': () => `
 <h1>Portfolio</h1>
-<p>The Design Forge archive: ${FORGE_PROJECTS.length} logo, branding, print and digital projects for clients in Delhi and beyond.</p>
+<p>${FORGE_PROJECTS.length} logo, branding, print and digital projects for clients in Delhi and beyond.</p>
+${caseStudyList()}
 ${FORGE_PROJECTS.map(projectCard).join('')}
 <p><a href="/contact">Commission a similar project</a></p>`,
 
@@ -400,7 +438,7 @@ ${processSection()}
 
   '/about': () => `
 <h1>Where Fire Meets Precision.</h1>
-<p><strong>Like skilled blacksmiths transforming raw metal into refined masterpieces,</strong> Design Forge shapes your brand vision into powerful visual identities. We combine raw creative passion with disciplined precision to craft designs that stand the test of time.</p>
+<p><strong>An independent design studio in Delhi.</strong> We make logos, brand identities, print and digital work for businesses that care how they look, and we build every piece from scratch.</p>
 <p>Design Forge was founded by Yash Vasudeva and works from Delhi, India, with startups, institutions and modern businesses worldwide.</p>
 ${metrics()}
 <section>
@@ -413,7 +451,7 @@ ${processSection()}
   '/contact': () => `
 <h1>Let’s forge your brand.</h1>
 <p>Have a project in mind? Share your brief and our Delhi studio team will respond within ${esc(CONTACT_INFO.responseTime)} with a tailored scope and timeline.</p>
-<p>Email <a href="mailto:${esc(CONTACT_INFO.email)}">${esc(CONTACT_INFO.email)}</a> or call ${CONTACT_INFO.phones.map((p) => `<a href="tel:${esc(telHref(p))}">${esc(p)}</a>`).join(', ')}.</p>
+<p>Email <a href="mailto:${esc(CONTACT_INFO.email)}">${esc(CONTACT_INFO.email)}</a> or call <a href="tel:${esc(telHref(CONTACT_INFO.phone))}">${esc(CONTACT_INFO.phone)}</a>. You can also <a href="${esc(CONTACT_INFO.callLink)}">book a 20-minute call</a>.</p>
 ${faq()}`,
 
   '/terms': () => `
@@ -426,6 +464,33 @@ ${faq()}`,
 <p>Design Forge respects client confidentiality. Project briefs, contact details, and proprietary brand materials submitted via our intake forms or direct studio email (${esc(CONTACT_INFO.email)}) are used strictly to scope and deliver your commission.</p>
 <p>We never sell or distribute client contact records to third parties.</p>`,
 };
+
+const caseStudyBody = (p) => {
+  const quote = CLIENT_TESTIMONIALS.find((t) => t.company === p.client || p.client.startsWith(t.company));
+  return `
+<p><a href="/portfolio">Portfolio</a> / Case study</p>
+<h1>${esc(p.title)}</h1>
+<p>${esc(p.category)} · ${esc(p.client)}</p>
+<p>${esc(p.desc)}</p>
+<ul><li>Client: ${esc(p.client)}</li><li>Discipline: ${esc(SERVICE_FOR_CATEGORY[p.category])}</li><li>Timeline: ${esc(p.duration)}</li></ul>
+<img src="${esc(encodeURI(p.mockupPath || p.image))}" alt="${esc(`${p.title}, ${p.category.toLowerCase()} work by Design Forge for ${p.client}`)}" width="1200" height="750" />
+${p.caseStudy.brief ? `<h2>The brief</h2><p>${esc(p.caseStudy.brief)}</p>` : ''}
+<h2>What we delivered</h2>
+${ul(p.what)}
+${p.caseStudy.outcome ? `<h2>The result</h2><p>${esc(p.caseStudy.outcome)}</p>` : ''}
+${quote ? `<blockquote><p>“${esc(quote.quote)}”</p><footer>${esc(quote.company)}, ${esc(quote.role)}</footer></blockquote>` : ''}
+<h2>Colour palette</h2>
+${ul(Array.from(new Set([p.palette.bg, p.palette.fg, p.palette.accent])))}
+<p><a href="/contact">Start a project like this</a></p>
+<h2>More case studies</h2>
+<ul>${CASE_STUDIES.filter((c) => c !== p).map((c) => `<li><a href="/work/${esc(c.caseStudy.slug)}">${esc(c.title)}</a> for ${esc(c.client)}</li>`).join('')}</ul>`;
+};
+
+const caseStudyList = () => `
+<section>
+  <h2>Case studies</h2>
+  <ul>${CASE_STUDIES.map((c) => `<li><a href="/work/${esc(c.caseStudy.slug)}">${esc(c.title)}</a> for ${esc(c.client)}: ${esc(c.desc)}</li>`).join('')}</ul>
+</section>`;
 
 // Plain, readable styling for the brief moment before React takes over.
 const PRERENDER_STYLE =
@@ -445,14 +510,13 @@ function headTags(route) {
     <meta property="og:url" content="${pageUrl}" />
     <meta property="og:title" content="${t}" />
     <meta property="og:description" content="${d}" />
-    <meta property="og:image" content="${OG_IMAGE}" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image" content="${route.image || OG_IMAGE}" />
+    ${route.image ? '' : '<meta property="og:image:width" content="1200" />\n    <meta property="og:image:height" content="630" />'}
     <meta property="og:image:alt" content="Design Forge, logo and brand identity design studio in Delhi" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${t}" />
     <meta name="twitter:description" content="${d}" />
-    <meta name="twitter:image" content="${OG_IMAGE}" />
+    <meta name="twitter:image" content="${route.image || OG_IMAGE}" />
     ${ld(pageGraph(route))}`;
 }
 
@@ -465,15 +529,17 @@ if (!HEAD_RE.test(template) || !template.includes(BODY_MARK)) {
 }
 
 for (const route of ROUTES) {
-  const body = `${PRERENDER_STYLE}<div id="prerender">${header()}<main>${BODIES[route.path]()}</main>${footer()}</div>`;
+  const content = route.project ? caseStudyBody(route.project) : BODIES[route.path]();
+  const body = `${PRERENDER_STYLE}<div id="prerender">${header()}<main>${content}</main>${footer()}</div>`;
   const html = template.replace(HEAD_RE, headTags(route)).replace(BODY_MARK, body);
   const file = route.path === '/' ? 'index.html' : `${route.path.slice(1)}.html`;
+  mkdirSync(dirname(join(DIST, file)), { recursive: true });
   writeFileSync(join(DIST, file), html);
 }
 
 // sitemap.xml (with image entries so portfolio work can show in image search)
 const imageTags = (route) => {
-  const imgs = route.path === '/portfolio' ? FORGE_PROJECTS : route.path === '/' ? FORGE_PROJECTS.filter((p) => FEATURED_IDS.includes(p.id)) : [];
+  const imgs = route.project ? [route.project] : route.path === '/portfolio' ? FORGE_PROJECTS : route.path === '/' ? FORGE_PROJECTS.filter((p) => FEATURED_IDS.includes(p.id)) : [];
   return imgs
     .map((p) => `\n    <image:image><image:loc>${esc(abs(p.image))}</image:loc></image:image>`)
     .join('');
@@ -517,11 +583,12 @@ writeFileSync(
 
 ## Contact
 - Email: ${CONTACT_INFO.email}
-- Phone: ${CONTACT_INFO.phones.join(', ')}
+- Phone: ${CONTACT_INFO.phone}
 - Location: ${CONTACT_INFO.location} (works with clients worldwide)
 - Hours: ${CONTACT_INFO.workingHours.map((h) => `${h.day} ${h.hours}`).join('; ')} (IST)
 - Reply time: ${CONTACT_INFO.responseTime}
 - Start a project: ${SITE}/contact
+- Book a 20-minute call: email ${CONTACT_INFO.email} with the subject "Discovery call"
 
 ## Services
 ${FORGE_SERVICES.map((s) => `- [${s.title}](${SITE}/services#${s.slug}): ${s.desc} Timeline: ${s.timeline}. Deliverables: ${s.deliverables.join(', ')}.`).join('\n')}
@@ -531,6 +598,9 @@ ${PROCESS_STEPS.map((s) => `${s.num}. ${s.title}: ${s.desc}`).join('\n')}
 
 ## Pages
 ${ROUTES.map((r) => `- [${r.name}](${url(r.path)}): ${r.description}`).join('\n')}
+
+## Case studies
+${CASE_STUDIES.map((c) => `- [${c.title} for ${c.client}](${url(`/work/${c.caseStudy.slug}`)}): ${c.desc}`).join('\n')}
 
 ## Selected work
 ${FORGE_PROJECTS.map((p) => `- ${p.title} (${p.category}, client: ${p.client}): ${p.desc}`).join('\n')}

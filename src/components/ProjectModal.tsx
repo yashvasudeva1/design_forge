@@ -7,6 +7,7 @@ interface ProjectModalProps {
   onClose: () => void;
   onSelectProject?: (project: ForgeProject) => void;
   onCommissionSimilar: (serviceCategory: string, projectTitle: string) => void;
+  onOpenCaseStudy?: (slug: string) => void;
 }
 
 export const ProjectModal: React.FC<ProjectModalProps> = ({
@@ -14,6 +15,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
   onClose,
   onSelectProject,
   onCommissionSimilar,
+  onOpenCaseStudy,
 }) => {
   const [imgError, setImgError] = useState(false);
   const [copiedHex, setCopiedHex] = useState<string | null>(null);
@@ -227,7 +229,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
               {/* Miller's Law: 4 Chunked Deliverables */}
               <div className="mt-6">
                 <span className="block font-mono text-[10px] uppercase tracking-[0.12em] text-[#901a1d]">
-                  Delivered Scope (0{project.what.length})
+                  What we delivered
                 </span>
                 <ul className="mt-3 space-y-2 text-sm text-[var(--foreground)]">
                   {project.what.map((item, idx) => (
@@ -245,7 +247,17 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
               </div>
             </div>
 
-            <div className="mt-8 pt-4 border-t border-[var(--border)]">
+            <div className="mt-8 pt-4 border-t border-[var(--border)] space-y-2.5">
+              {project.caseStudy && onOpenCaseStudy && (
+                <button
+                  type="button"
+                  onClick={() => onOpenCaseStudy(project.caseStudy!.slug)}
+                  className="w-full min-h-[48px] flex items-center justify-center gap-2 border border-[var(--foreground)] text-[var(--foreground)] font-nav font-bold text-[12px] uppercase tracking-[0.14em] px-5 py-3.5 hover:bg-[var(--foreground)] hover:text-[var(--background)] transition-colors duration-150 cursor-pointer"
+                >
+                  <span>Read the case study</span>
+                  <ArrowUpRight className="w-4 h-4" />
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => {

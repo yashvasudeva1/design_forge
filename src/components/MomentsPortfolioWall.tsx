@@ -220,7 +220,7 @@ const FeaturedMomentCard: React.FC<{
       }}
       className={iconBtnClass}
       aria-label="Inspect full project specifications"
-      title="Inspect full specimen"
+      title="View project"
     >
       <Eye className="size-4" />
     </button>
@@ -989,7 +989,7 @@ export const MomentsPortfolioWall: React.FC<MomentsPortfolioWallProps> = ({
       >
         <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-white/80">
           <span className="inline-block h-[1.5px] w-8 bg-[#901a1d]" />
-          <span>Design Forge Archive · {activeProjects.length} Works</span>
+          <span>Portfolio · {activeProjects.length} projects</span>
         </div>
 
         <h1 className="mt-3 font-display text-[clamp(2.5rem,4.5vw,4.25rem)] leading-[0.95] tracking-[-0.02em] text-white">
