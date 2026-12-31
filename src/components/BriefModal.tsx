@@ -208,7 +208,7 @@ export const BriefModal: React.FC<BriefModalProps> = ({
       >
         {/* Modal Top Bar (Jakob's Law + Fitts's Law 44px Close Button) */}
         <div className="flex items-center justify-between border-b border-[var(--border)] px-6 py-3.5">
-          <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
+          <div className="flex items-center gap-3 font-mono text-[11px] text-[var(--muted-foreground)]">
             <span className="bg-[#901a1d] px-2 py-0.5 text-white font-semibold">
               Studio Intake
             </span>
@@ -227,7 +227,7 @@ export const BriefModal: React.FC<BriefModalProps> = ({
         {/* Goal-Gradient Progress Bar */}
         {!submitted && (
           <div className="border-b border-[var(--border)] bg-[var(--shell)] px-6 py-3">
-            <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] mb-1.5">
+            <div className="flex items-center justify-between font-mono text-[10px] mb-1.5">
               <span className="text-[var(--foreground)] font-semibold">
                 Commission Readiness · Step {progress.completedSteps} of {progress.totalSteps}
               </span>
@@ -266,7 +266,7 @@ export const BriefModal: React.FC<BriefModalProps> = ({
                       <Check className="w-5 h-5" />
                     </span>
                     <div>
-                      <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#901a1d]">
+                      <div className="font-mono text-[10px] text-[#901a1d]">
                         Brief received
                       </div>
                       <h3 className="font-display text-2xl text-white">
@@ -278,7 +278,7 @@ export const BriefModal: React.FC<BriefModalProps> = ({
                   <button
                     type="button"
                     onClick={handleCopyRef}
-                    className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 border border-white/20 bg-white/5 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-white hover:border-[#901a1d] hover:bg-[#901a1d] transition-colors duration-150 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 border border-white/20 bg-white/5 px-3 py-1.5 font-mono text-[10px] text-white hover:border-[#901a1d] hover:bg-[#901a1d] transition-colors duration-150 cursor-pointer"
                   >
                     <Copy className="w-3 h-3 shrink-0" />
                     <span>{copiedRef ? 'Copied ID' : dossierRef}</span>
@@ -294,7 +294,7 @@ export const BriefModal: React.FC<BriefModalProps> = ({
 
                 {/* 3-Step Next Actions Timeline */}
                 <div className="mt-6 border-t border-white/12 pt-5">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/50 mb-3">
+                  <div className="font-mono text-[10px] text-white/50 mb-3">
                     What Happens Next
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -304,7 +304,7 @@ export const BriefModal: React.FC<BriefModalProps> = ({
                       { step: '03 · Kickoff', label: 'Stage 01 Research & Sketch' },
                     ].map((s) => (
                       <div key={s.step} className="border border-white/12 bg-white/[0.03] p-3">
-                        <div className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#901a1d]">
+                        <div className="font-mono text-[9px] text-[#901a1d]">
                           {s.step}
                         </div>
                         <div className="mt-1 font-nav text-xs font-semibold text-white">
@@ -319,14 +319,14 @@ export const BriefModal: React.FC<BriefModalProps> = ({
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="bg-[#901a1d] text-white font-nav font-bold text-[11px] uppercase tracking-[0.12em] px-5 py-3 hover:bg-white hover:text-black transition-colors duration-150 cursor-pointer"
+                    className="bg-[#901a1d] text-white font-nav font-bold text-[11px] px-5 py-3 hover:bg-white hover:text-black transition-colors duration-150 cursor-pointer"
                   >
                     Send Another Request
                   </button>
                   <button
                     type="button"
                     onClick={onClose}
-                    className="border border-white/20 px-5 py-3 font-mono text-[11px] uppercase tracking-[0.1em] text-white/75 hover:text-white cursor-pointer"
+                    className="border border-white/20 px-5 py-3 font-mono text-[11px] text-white/75 hover:text-white cursor-pointer"
                   >
                     Return to Studio
                   </button>
@@ -337,7 +337,7 @@ export const BriefModal: React.FC<BriefModalProps> = ({
                 {/* Tesler's Law: 1-Click Smart Scope Builders */}
                 <div className="border border-[var(--border)] bg-[var(--shell)]/60 p-3.5">
                   <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--foreground)] font-semibold">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-[var(--foreground)] font-semibold">
                       <Sparkles className="w-3 h-3 text-[#901a1d]" />
                       <span>1-Click Smart Scope Templates</span>
                     </span>
@@ -364,7 +364,7 @@ export const BriefModal: React.FC<BriefModalProps> = ({
                 {/* Recognition > Recall: Recently Inspected Works */}
                 {recentlyViewed.length > 0 && (
                   <div className="border border-[var(--border)] bg-[var(--panel)] p-3">
-                    <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted-foreground)] mb-2">
+                    <div className="font-mono text-[10px] text-[var(--muted-foreground)] mb-2">
                       Projects you viewed · tap to add one as a reference
                     </div>
                     <div className="flex flex-wrap gap-2">
@@ -394,7 +394,7 @@ export const BriefModal: React.FC<BriefModalProps> = ({
                   <div>
                     <label
                       htmlFor="brief-name"
-                      className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--muted-foreground)] mb-1.5"
+                      className="flex items-center justify-between font-mono text-[10px] text-[var(--muted-foreground)] mb-1.5"
                     >
                       <span>
                         Your Name <span className="text-[#901a1d]">*</span>
@@ -428,7 +428,7 @@ export const BriefModal: React.FC<BriefModalProps> = ({
                   <div>
                     <label
                       htmlFor="brief-email"
-                      className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--muted-foreground)] mb-1.5"
+                      className="flex items-center justify-between font-mono text-[10px] text-[var(--muted-foreground)] mb-1.5"
                     >
                       <span>
                         Email Address <span className="text-[#901a1d]">*</span>
@@ -463,7 +463,7 @@ export const BriefModal: React.FC<BriefModalProps> = ({
                 <div>
                   <label
                     htmlFor="brief-service"
-                    className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--muted-foreground)] mb-1.5"
+                    className="flex items-center justify-between font-mono text-[10px] text-[var(--muted-foreground)] mb-1.5"
                   >
                     <span>Discipline · Recognizable Deliverable Preview</span>
                     <span className="text-[#901a1d] font-semibold">
@@ -487,7 +487,7 @@ export const BriefModal: React.FC<BriefModalProps> = ({
                 <div>
                   <label
                     htmlFor="brief-message"
-                    className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--muted-foreground)] mb-1.5"
+                    className="flex items-center justify-between font-mono text-[10px] text-[var(--muted-foreground)] mb-1.5"
                   >
                     <span>
                       Project Details <span className="text-[#901a1d]">*</span>
@@ -521,7 +521,7 @@ export const BriefModal: React.FC<BriefModalProps> = ({
 
                 {/* Progressive Disclosure: Optional Organization & Timeline Parameters */}
                 <details className="group border border-[var(--border)] bg-[var(--shell)]/30">
-                  <summary className="flex cursor-pointer list-none items-center justify-between px-3.5 py-2.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted-foreground)] hover:text-[var(--foreground)] [&::-webkit-details-marker]:hidden">
+                  <summary className="flex cursor-pointer list-none items-center justify-between px-3.5 py-2.5 font-mono text-[10px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] [&::-webkit-details-marker]:hidden">
                     <span>Optional · Company Name &amp; Timeline Priority</span>
                     <ChevronDown className="w-3.5 h-3.5 transition-transform duration-150 group-open:rotate-180" />
                   </summary>
@@ -529,7 +529,7 @@ export const BriefModal: React.FC<BriefModalProps> = ({
                     <div>
                       <label
                         htmlFor="brief-company"
-                        className="block font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--muted-foreground)] mb-1"
+                        className="block font-mono text-[10px] text-[var(--muted-foreground)] mb-1"
                       >
                         Company / Organization
                       </label>
@@ -546,7 +546,7 @@ export const BriefModal: React.FC<BriefModalProps> = ({
                     <div>
                       <label
                         htmlFor="brief-timeline"
-                        className="block font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--muted-foreground)] mb-1"
+                        className="block font-mono text-[10px] text-[var(--muted-foreground)] mb-1"
                       >
                         Target Cadence
                       </label>
@@ -567,7 +567,7 @@ export const BriefModal: React.FC<BriefModalProps> = ({
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="w-full min-h-[48px] flex items-center justify-center gap-2 bg-[#901a1d] text-white font-nav font-bold text-[12px] uppercase tracking-[0.14em] px-5 py-3.5 hover:bg-black dark:hover:bg-white dark:hover:text-black disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-150 cursor-pointer"
+                  className="w-full min-h-[48px] flex items-center justify-center gap-2 bg-[#901a1d] text-white font-nav font-bold text-[12px] px-5 py-3.5 hover:bg-black dark:hover:bg-white dark:hover:text-black disabled:opacity-60 disabled:cursor-not-allowed transition-colors duration-150 cursor-pointer"
                 >
                   <span>{submitting ? 'Transmitting to Studio...' : 'Send Message'}</span>
                   <ArrowUpRight className="w-4 h-4" />
@@ -586,7 +586,7 @@ export const BriefModal: React.FC<BriefModalProps> = ({
             <div className="space-y-6">
               {/* Included Deliverables for Selected Service */}
               <div className="border border-[var(--border)] bg-[var(--panel)] p-4">
-                <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-[#901a1d]">
+                <div className="flex items-center justify-between font-mono text-[10px] text-[#901a1d]">
                   <span>Selected Discipline</span>
                   <span>{selectedServiceObj.num} / 06</span>
                 </div>
@@ -607,7 +607,7 @@ export const BriefModal: React.FC<BriefModalProps> = ({
               </div>
 
               <div>
-                <h3 className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
+                <h3 className="font-mono text-[10px] text-[var(--muted-foreground)]">
                   Direct Studio Desk
                 </h3>
                 <div className="mt-2.5 space-y-2 text-sm">
@@ -635,7 +635,7 @@ export const BriefModal: React.FC<BriefModalProps> = ({
               </div>
 
               <div className="border-t border-[var(--border)] pt-5">
-                <h3 className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
+                <h3 className="font-mono text-[10px] text-[var(--muted-foreground)]">
                   Working Hours (IST)
                 </h3>
                 <div className="mt-2.5 space-y-1.5">
@@ -655,7 +655,7 @@ export const BriefModal: React.FC<BriefModalProps> = ({
             </div>
 
             <div className="border-t border-[var(--border)] pt-5">
-              <span className="block font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
+              <span className="block font-mono text-[10px] text-[var(--muted-foreground)]">
                 Studio Location
               </span>
               <p className="mt-1 font-display text-3xl text-[var(--foreground)]">

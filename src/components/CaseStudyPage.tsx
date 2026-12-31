@@ -66,7 +66,7 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ slug, onNavigate, 
         <Reveal>
           <div className="mt-6">
             <Label>
-              {project.category} · {project.client}
+              {project.category} for {project.client}
             </Label>
             <h1 className="mt-3 font-display text-[clamp(44px,6vw,88px)] leading-[0.95] tracking-[-0.035em] text-[var(--foreground)]">
               {project.title}
@@ -84,7 +84,7 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ slug, onNavigate, 
             ['Timeline', project.duration],
           ].map(([k, v]) => (
             <div key={k}>
-              <dt className="text-[12px] uppercase tracking-[0.1em] text-[var(--muted-foreground)]">{k}</dt>
+              <dt className="text-[12px] text-[var(--muted-foreground)]">{k}</dt>
               <dd className="mt-1 text-[16px] font-semibold text-[var(--foreground)]">{v}</dd>
             </div>
           ))}
@@ -154,7 +154,7 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ slug, onNavigate, 
                     className="aspect-square rounded-none border border-[var(--border)]"
                     style={{ backgroundColor: hex }}
                   />
-                  <p className="mt-2 text-[12px] uppercase tracking-[0.08em] text-[var(--muted-foreground)] tabular-nums">
+                  <p className="mt-2 text-[12px] text-[var(--muted-foreground)] tabular-nums">
                     {hex}
                   </p>
                 </div>
@@ -190,7 +190,7 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ slug, onNavigate, 
           }
           className="text-left rounded-none bg-[#901a1d] p-8 sm:p-10 text-white hover:bg-black transition-colors"
         >
-          <span className="text-[13px] uppercase tracking-[0.12em] text-white/70">Start a project</span>
+          <span className="text-[13px] text-white/70">Start a project</span>
           <span className="mt-3 flex items-center justify-between gap-4 font-display text-[28px] sm:text-[34px] tracking-[-0.02em]">
             Want something like this?
             <ArrowUpRight className="w-7 h-7 shrink-0" />
@@ -202,7 +202,7 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ slug, onNavigate, 
             onClick={(e) => go(e, `/work/${next.caseStudy!.slug}`)}
             className="rounded-none border border-[var(--border)] p-8 sm:p-10 hover:border-[#901a1d] transition-colors"
           >
-            <span className="text-[13px] uppercase tracking-[0.12em] text-[var(--muted-foreground)]">Next case study</span>
+            <span className="text-[13px] text-[var(--muted-foreground)]">Next case study</span>
             <span className="mt-3 flex items-center justify-between gap-4 font-display text-[28px] sm:text-[34px] tracking-[-0.02em] text-[var(--foreground)]">
               {next.title}
               <ArrowUpRight className="w-7 h-7 shrink-0 text-[#901a1d]" />

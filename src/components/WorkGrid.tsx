@@ -10,11 +10,12 @@ interface WorkGridProps {
 }
 
 /**
- * The work, large and plain: two columns of square-cornered images with the
- * caption underneath, the way studio portfolios usually present projects.
+ * The work, shown the way it leaves the studio: each piece set on the page
+ * like a press proof, with printer's crop marks at its corners and the job's
+ * slug line (client and discipline) underneath.
  */
 export const WorkGrid: React.FC<WorkGridProps> = ({ projects, onSelectProject, onOpenCaseStudy }) => (
-  <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-6 lg:gap-x-8 gap-y-12 lg:gap-y-16">
+  <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-10 lg:gap-x-14 gap-y-16 lg:gap-y-20 px-[14px]">
     {projects.map((project) => {
       const slug = project.caseStudy?.slug;
       const href = slug ? `/work/${slug}` : undefined;
@@ -26,23 +27,30 @@ export const WorkGrid: React.FC<WorkGridProps> = ({ projects, onSelectProject, o
       return (
         <li key={project.id}>
           <a href={href ?? '#'} onClick={open} className="group block focus-visible:outline-2 focus-visible:outline-[#901a1d]">
-            <div className="aspect-[4/3] overflow-hidden bg-[var(--muted)]">
+            <div className="crop-marks aspect-[4/3] bg-[var(--muted)]">
               <img
                 src={project.image}
                 alt={`${project.title}, ${project.category.toLowerCase()} work for ${project.client}`}
                 loading="lazy"
-                className="h-full w-full object-cover transition-opacity duration-200 group-hover:opacity-90"
+                className="h-full w-full object-cover"
               />
             </div>
-            <div className="mt-4 flex items-baseline justify-between gap-4">
-              <h3 className="font-display text-[24px] sm:text-[28px] leading-none text-[var(--foreground)]">
+            <div className="mt-6 flex items-baseline justify-between gap-4">
+              <h3 className="font-display text-[26px] sm:text-[30px] leading-none text-[var(--foreground)]">
                 {project.title}
               </h3>
-              <span className="shrink-0 brand-label text-[12px] text-[#901a1d]">{project.category}</span>
+              {slug && (
+                <span className="shrink-0 brand-label text-[15px] text-[#901a1d] underline underline-offset-4 decoration-[1.5px]">
+                  Read the case study
+                </span>
+              )}
             </div>
-            <p className="mt-1 text-[15px] leading-[1.55] text-[var(--muted-foreground)]">
+            <p className="mt-2 brand-label text-[14px] text-[var(--muted-foreground)]">
+              <span className="sr-only">Client: </span>
               {project.client}
-              {slug && <span className="text-[#901a1d]"> · Case study →</span>}
+              <span aria-hidden="true" className="inline-block w-6" />
+              <span className="sr-only">, discipline: </span>
+              {project.category}
             </p>
           </a>
         </li>

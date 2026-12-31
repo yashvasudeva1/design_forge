@@ -28,9 +28,6 @@ export const AboutPage: React.FC<{
       <section className="pt-10 pb-12 sm:pt-14 lg:pb-16">
         <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <Reveal>
-            <p className="brand-label text-[13px] text-[#901a1d] mb-3">
-              The Studio · Delhi, India
-            </p>
             <h1 className="font-display text-[clamp(48px,7.8vw,116px)] leading-[0.92] tracking-[-0.035em] text-[var(--foreground)] max-w-[1200px]">
               Where Fire{' '}
               <span className="">
@@ -70,9 +67,6 @@ export const AboutPage: React.FC<{
           {/* Left 6 Columns: Our Story Card + 4-Metric Strip */}
           <div className="lg:col-span-6 flex flex-col gap-6">
             <div className="rounded-none border border-[var(--border)] updraft-card-surface p-7 sm:p-10">
-              <p className="brand-label text-[13px] text-[#901a1d]">
-                Our Story
-              </p>
 
               <h2 className="mt-4 font-display text-[clamp(32px,4vw,54px)] leading-[0.98] tracking-[-0.03em] text-[var(--foreground)]">
                 Crafting excellence{' '}
@@ -113,7 +107,7 @@ export const AboutPage: React.FC<{
                   <div className="font-display text-3xl text-[#901a1d] tabular-nums">
                     {stat.value}
                   </div>
-                  <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--muted-foreground)]">
+                  <div className="mt-1 font-mono text-[10px] text-[var(--muted-foreground)]">
                     {stat.label}
                   </div>
                 </div>
@@ -131,10 +125,10 @@ export const AboutPage: React.FC<{
                   className="w-full h-auto object-cover block"
                 />
               </div>
-              <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-white/15 bg-[#0f0f0e] px-6 py-4 font-mono text-[11px] uppercase tracking-[0.12em] text-white/80">
+              <figcaption className="flex flex-wrap items-center justify-between gap-2 border-t border-white/15 bg-[#0f0f0e] px-6 py-4 font-mono text-[11px] text-white/80">
                 <span className="inline-flex items-center gap-2">
                   <ForgeMark className="w-4 h-4" />
-                  <span>Design Forge Studio · Delhi, India</span>
+                  <span>Design Forge, Delhi</span>
                 </span>
                 <span className="text-[#e15b5e] font-semibold">
                   Forging Ideas Into Reality
@@ -150,9 +144,6 @@ export const AboutPage: React.FC<{
         <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-6 border-t border-[var(--border)] pt-12">
             <div>
-              <p className="brand-label text-[13px] text-[#901a1d]">
-                Our Values
-              </p>
               <h2 className="mt-3 font-display text-[clamp(36px,4.8vw,72px)] leading-[0.95] tracking-[-0.03em] text-[var(--foreground)]">
                 What{' '}
                 <span className="">
@@ -161,7 +152,7 @@ export const AboutPage: React.FC<{
                 us.
               </h2>
             </div>
-            <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
+            <span className="font-mono text-[11px] text-[var(--muted-foreground)]">
               04 Founding Principles
             </span>
           </div>
@@ -171,10 +162,10 @@ export const AboutPage: React.FC<{
               <Reveal key={v.num} delay={idx * 80}>
                 <div className="h-full rounded-none border border-[var(--border)] updraft-card-surface p-8 sm:p-10 flex flex-col justify-between forge-hover-lift hover:border-[#901a1d]/60">
                   <div className="flex items-center justify-between border-b border-[var(--border)] pb-4">
-                    <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#901a1d] font-semibold">
-                      DF · {v.num}
+                    <span className="font-mono text-[11px] text-[#901a1d] font-semibold">
+                      {v.title}
                     </span>
-                    <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--muted-foreground)]">
+                    <span className="font-mono text-[11px] text-[var(--muted-foreground)]">
                       Principle {v.num}
                     </span>
                   </div>
@@ -212,9 +203,6 @@ export const ServicesPage: React.FC<{
       <section className="pt-10 pb-12 sm:pt-14 lg:pb-16">
         <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <Reveal>
-            <p className="brand-label text-[13px] text-[#901a1d] mb-3">
-              One Studio, Six Disciplines
-            </p>
             <h1 className="font-display text-[clamp(46px,7.5vw,112px)] leading-[0.92] tracking-[-0.035em] text-[var(--foreground)] max-w-[1240px]">
               One studio,{' '}
               <span className="">
@@ -257,9 +245,9 @@ export const ServicesPage: React.FC<{
                   <article id={service.slug} className="scroll-mt-24 group h-full rounded-none border border-[var(--border)] updraft-card-surface p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:border-[#901a1d]/60">
                     {/* Card Top Content */}
                     <div className="flex-1 flex flex-col">
-                      <div className="flex items-center justify-between pb-4 mb-4 border-b border-[var(--border)] font-mono text-[11px] uppercase tracking-[0.12em]">
+                      <div className="flex items-center justify-between pb-4 mb-4 border-b border-[var(--border)] font-mono text-[11px]">
                         <span className="text-[#901a1d] font-semibold">
-                          DF {service.num} · {service.title}
+                          {service.title}
                         </span>
                         <span className="text-[var(--muted-foreground)] tabular-nums">
                           {service.timeline}
@@ -269,7 +257,7 @@ export const ServicesPage: React.FC<{
                       {/* Fixed-Height Stage: Toggles Between Studio Instrument & Deliverables List */}
                       {isExpanded ? (
                         <div className="h-44 w-full rounded-none border border-[#901a1d]/35 bg-[var(--shell)] p-4 flex flex-col justify-between">
-                          <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-[#901a1d] pb-2 border-b border-[var(--border)]">
+                          <div className="flex items-center justify-between font-mono text-[10px] text-[#901a1d] pb-2 border-b border-[var(--border)]">
                             <span className="font-semibold">Included Deliverables</span>
                             <span>{service.timeline}</span>
                           </div>
@@ -297,7 +285,7 @@ export const ServicesPage: React.FC<{
 
                       {/* Title & Uniform-Height Description */}
                       <div className="mt-6 flex-1 flex flex-col">
-                        <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#901a1d]">
+                        <div className="font-mono text-[10px] text-[#901a1d]">
                           {service.tagline}
                         </div>
                         <h2 className="mt-1 font-display text-[28px] sm:text-[32px] leading-[1.04] tracking-[-0.025em] text-[var(--foreground)]">
@@ -317,7 +305,7 @@ export const ServicesPage: React.FC<{
                           setExpandedSlug(isExpanded ? null : service.slug)
                         }
                         aria-expanded={isExpanded}
-                        className="w-full flex items-center justify-between text-left font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--foreground)] hover:text-[#901a1d] transition-colors py-1 cursor-pointer"
+                        className="w-full flex items-center justify-between text-left font-mono text-[11px] text-[var(--foreground)] hover:text-[#901a1d] transition-colors py-1 cursor-pointer"
                       >
                         <span>
                           {isExpanded ? '- Hide deliverables' : '+ Deliverables & specs'}
@@ -447,9 +435,6 @@ export const ContactPage: React.FC<{
       <section className="pt-10 pb-12 sm:pt-14 lg:pb-16">
         <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
           <Reveal>
-            <p className="brand-label text-[13px] text-[#901a1d] mb-3">
-              Direct Studio Intake · Delhi &amp; Worldwide
-            </p>
             <h1 className="font-display text-[clamp(48px,7.8vw,116px)] leading-[0.92] tracking-[-0.035em] text-[var(--foreground)] max-w-[1200px]">
               Let’s forge{' '}
               <span className="">
@@ -464,7 +449,7 @@ export const ContactPage: React.FC<{
                 Have a project in mind? Share your brief below and our Delhi studio team will respond within 24-48 hours with a tailored scope and timeline.
               </p>
               <div className="lg:col-span-4 flex lg:justify-end">
-                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#901a1d]">
+                <span className="font-mono text-[11px] text-[#901a1d]">
                   {CONTACT_INFO.email}
                 </span>
               </div>
@@ -478,9 +463,6 @@ export const ContactPage: React.FC<{
         <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
           {/* Left 7 Columns: Validated Project Brief Form in Rounded-3xl Contour Card */}
           <div className="lg:col-span-7 rounded-none border border-[var(--border)] updraft-card-surface p-7 sm:p-10">
-            <p className="brand-label text-[13px] text-[#901a1d]">
-              Commission Intake
-            </p>
             <h2 className="mt-2 font-display text-3xl sm:text-4xl text-[var(--foreground)]">
               Tell us what you’re building.
             </h2>
@@ -517,7 +499,7 @@ export const ContactPage: React.FC<{
                   <div>
                     <label
                       htmlFor="contact-name"
-                      className="block font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--muted-foreground)]"
+                      className="block font-mono text-[10px] text-[var(--muted-foreground)]"
                     >
                       Your Name *
                     </label>
@@ -537,7 +519,7 @@ export const ContactPage: React.FC<{
                   <div>
                     <label
                       htmlFor="contact-email"
-                      className="block font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--muted-foreground)]"
+                      className="block font-mono text-[10px] text-[var(--muted-foreground)]"
                     >
                       Email Address *
                     </label>
@@ -559,7 +541,7 @@ export const ContactPage: React.FC<{
                   <div>
                     <label
                       htmlFor="contact-company"
-                      className="block font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--muted-foreground)]"
+                      className="block font-mono text-[10px] text-[var(--muted-foreground)]"
                     >
                       Company / Brand Name
                     </label>
@@ -576,7 +558,7 @@ export const ContactPage: React.FC<{
                   <div>
                     <label
                       htmlFor="contact-service"
-                      className="block font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--muted-foreground)]"
+                      className="block font-mono text-[10px] text-[var(--muted-foreground)]"
                     >
                       Discipline *
                     </label>
@@ -598,7 +580,7 @@ export const ContactPage: React.FC<{
                 <div>
                   <label
                     htmlFor="contact-message"
-                    className="block font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--muted-foreground)]"
+                    className="block font-mono text-[10px] text-[var(--muted-foreground)]"
                   >
                     Project Details *
                   </label>
@@ -637,12 +619,12 @@ export const ContactPage: React.FC<{
           {/* Right 5 Columns: Direct Contact, Working Hours, 24-48h Response */}
           <div className="lg:col-span-5 flex flex-col gap-6">
             <div className="rounded-none border border-[var(--border)] updraft-card-surface p-7 sm:p-8">
-              <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#901a1d]">
+              <h3 className="font-mono text-[11px] text-[#901a1d]">
                 Direct Contact
               </h3>
               <div className="mt-4 space-y-4 text-sm">
                 <div>
-                  <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--muted-foreground)]">
+                  <span className="block font-mono text-[10px] text-[var(--muted-foreground)]">
                     Studio Email
                   </span>
                   <a
@@ -653,7 +635,7 @@ export const ContactPage: React.FC<{
                   </a>
                 </div>
                 <div>
-                  <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--muted-foreground)]">
+                  <span className="block font-mono text-[10px] text-[var(--muted-foreground)]">
                     Studio Phone
                   </span>
                   <a
@@ -676,7 +658,7 @@ export const ContactPage: React.FC<{
             </div>
 
             <div className="rounded-none border border-[var(--border)] updraft-card-surface p-7 sm:p-8">
-              <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#901a1d]">
+              <h3 className="font-mono text-[11px] text-[#901a1d]">
                 Working Hours
               </h3>
               <div className="mt-4 space-y-2.5 font-mono text-xs">
@@ -703,12 +685,12 @@ export const ContactPage: React.FC<{
             <div className="grid grid-cols-2 gap-4">
               <div className="rounded-none bg-[#901a1d] text-white p-6">
                 <div className="font-display text-3xl">24-48h</div>
-                <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.1em] text-white/85">
+                <p className="mt-2 font-mono text-[10px] text-white/85">
                   Average Response Time
                 </p>
               </div>
               <div className="rounded-none border border-[var(--border)] bg-[var(--panel)] p-6">
-                <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--muted-foreground)]">
+                <div className="font-mono text-[10px] text-[var(--muted-foreground)]">
                   Based In
                 </div>
                 <div className="mt-1 font-display text-2xl text-[var(--foreground)]">
@@ -741,9 +723,6 @@ export const LegalPage: React.FC<{
     <section className="pt-12 pb-24">
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
         <div className="lg:col-span-8 rounded-none border border-[var(--border)] updraft-card-surface p-8 sm:p-12">
-          <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#901a1d]">
-            Design Forge Studio · Legal Colophon
-          </span>
           <h1 className="mt-4 font-display text-[clamp(40px,5.5vw,76px)] leading-[0.94] tracking-[-0.03em] text-[var(--foreground)]">
             {isTerms ? 'Terms of Service.' : 'Privacy Policy.'}
           </h1>

@@ -16,9 +16,6 @@ export const ProcessSteps: React.FC<{ onStartProject: () => void }> = ({ onStart
       <Reveal>
         <div className="mb-12 lg:mb-16 grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
           <div className="lg:col-span-7">
-            <p className="brand-label text-[13px] text-[#901a1d]">
-              How we work
-            </p>
             <h2
               id="process-title"
               className="mt-2 font-display text-[clamp(36px,4.6vw,68px)] leading-[0.95] tracking-[-0.03em] text-[var(--foreground)]"

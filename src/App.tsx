@@ -173,7 +173,7 @@ export default function App() {
                       }}
                       className="text-[15px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                     >
-                      All projects →
+                      All projects
                     </a>
                   </div>
                   <WorkGrid
@@ -259,9 +259,6 @@ export default function App() {
                   <Reveal>
                     <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
                       <div>
-                        <p className="brand-label text-[13px] text-[#901a1d]">
-                          Client Voices
-                        </p>
                         <h2 className="mt-2 font-display text-[clamp(36px,4.6vw,68px)] leading-[0.95] tracking-[-0.03em] text-[var(--foreground)]">
                           What clients{' '}
                           <span className="">

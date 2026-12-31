@@ -82,14 +82,14 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
       >
         {/* Top Bar inside Modal (Jakob's Law + Fitts's Law 44px Controls) */}
         <div className="flex items-center justify-between border-b border-[var(--border)] px-6 py-3.5">
-          <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
+          <div className="flex items-center gap-3 font-mono text-[11px] text-[var(--muted-foreground)]">
             <span className="bg-[#901a1d] px-2 py-0.5 text-white font-semibold">
               Specimen
             </span>
             <span>{project.specimenCode}</span>
             {currentIdx !== -1 && (
               <span className="hidden sm:inline text-[var(--muted-foreground)]/70 tabular-nums">
-                · {currentIdx + 1} of {FORGE_PROJECTS.length}
+                {currentIdx + 1} of {FORGE_PROJECTS.length}
               </span>
             )}
           </div>
@@ -147,7 +147,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                   className="w-full p-8 border border-white/15"
                   style={{ color: project.palette.fg }}
                 >
-                  <p className="font-mono text-xs uppercase tracking-widest opacity-70">
+                  <p className="font-mono text-xs opacity-70">
                     {project.specimenCode}
                   </p>
                   <p className="mt-3 font-display text-4xl">{project.title}</p>
@@ -158,7 +158,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
 
             {/* Feedback Loop: Interactive Click-to-Copy Chromatic Palette Strip */}
             <div className="border-t border-white/15 bg-[#0a0a0a] px-5 py-3 flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/60">
+              <span className="font-mono text-[10px] text-white/60">
                 Chromatic Tokens · Click to copy
               </span>
               <div className="flex items-center gap-2">
@@ -191,7 +191,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
           {/* Right 5 Columns: Metadata & Deliverables */}
           <div className="md:col-span-5 p-6 sm:p-8 flex flex-col justify-between">
             <div>
-              <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#901a1d]">
+              <div className="font-mono text-[11px] text-[#901a1d]">
                 {project.category} · {project.client}
               </div>
 
@@ -209,7 +209,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
               {/* Client & Duration Metadata (Law of Proximity & Common Region) */}
               <div className="mt-6 grid grid-cols-2 gap-4 border-y border-[var(--border)] py-4">
                 <div>
-                  <span className="block font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--muted-foreground)]">
+                  <span className="block font-mono text-[10px] text-[var(--muted-foreground)]">
                     Client
                   </span>
                   <span className="mt-1 block text-sm font-medium text-[var(--foreground)]">
@@ -217,7 +217,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                   </span>
                 </div>
                 <div>
-                  <span className="block font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--muted-foreground)]">
+                  <span className="block font-mono text-[10px] text-[var(--muted-foreground)]">
                     Turnaround
                   </span>
                   <span className="mt-1 block text-sm font-medium text-[var(--foreground)] tabular-nums">
@@ -228,7 +228,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
 
               {/* Miller's Law: 4 Chunked Deliverables */}
               <div className="mt-6">
-                <span className="block font-mono text-[10px] uppercase tracking-[0.12em] text-[#901a1d]">
+                <span className="block font-mono text-[10px] text-[#901a1d]">
                   What we delivered
                 </span>
                 <ul className="mt-3 space-y-2 text-sm text-[var(--foreground)]">
@@ -252,7 +252,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenCaseStudy(project.caseStudy!.slug)}
-                  className="w-full min-h-[48px] flex items-center justify-center gap-2 border border-[var(--foreground)] text-[var(--foreground)] font-nav font-bold text-[12px] uppercase tracking-[0.14em] px-5 py-3.5 hover:bg-[var(--foreground)] hover:text-[var(--background)] transition-colors duration-150 cursor-pointer"
+                  className="w-full min-h-[48px] flex items-center justify-center gap-2 border border-[var(--foreground)] text-[var(--foreground)] font-nav font-bold text-[12px] px-5 py-3.5 hover:bg-[var(--foreground)] hover:text-[var(--background)] transition-colors duration-150 cursor-pointer"
                 >
                   <span>Read the case study</span>
                   <ArrowUpRight className="w-4 h-4" />
@@ -264,7 +264,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                   onClose();
                   onCommissionSimilar(project.category, project.title);
                 }}
-                className="w-full min-h-[48px] flex items-center justify-center gap-2 bg-[#901a1d] text-white font-nav font-bold text-[12px] uppercase tracking-[0.14em] px-5 py-3.5 hover:bg-black dark:hover:bg-white dark:hover:text-black transition-colors duration-150 cursor-pointer"
+                className="w-full min-h-[48px] flex items-center justify-center gap-2 bg-[#901a1d] text-white font-nav font-bold text-[12px] px-5 py-3.5 hover:bg-black dark:hover:bg-white dark:hover:text-black transition-colors duration-150 cursor-pointer"
               >
                 <span>Commission similar work</span>
                 <ArrowUpRight className="w-4 h-4" />

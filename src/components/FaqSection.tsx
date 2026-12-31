@@ -27,9 +27,6 @@ export const FaqSection: React.FC = () => {
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-6 border-t border-[var(--border)] pt-12">
           <div>
-            <p className="brand-label text-[13px] text-[#901a1d]">
-              Ask Us Anything
-            </p>
             <h2
               id="faq-title"
               className="mt-2 font-display text-[clamp(36px,4.8vw,72px)] leading-[0.95] tracking-[-0.03em] text-[var(--foreground)]"
@@ -71,7 +68,7 @@ export const FaqSection: React.FC = () => {
                 >
                   <div className="flex items-start gap-3.5">
                     <span
-                      className={`font-mono text-[11px] uppercase tracking-[0.1em] mt-0.5 ${
+                      className={`font-mono text-[11px] mt-0.5 ${
                         isSelected ? 'text-[#e15b5e] font-semibold' : 'text-[#901a1d]'
                       }`}
                     >
@@ -85,8 +82,9 @@ export const FaqSection: React.FC = () => {
                     className={`mt-0.5 font-mono text-xs shrink-0 ${
                       isSelected ? 'text-[#e15b5e]' : 'text-[var(--muted-foreground)]'
                     }`}
+                    aria-hidden="true"
                   >
-                    →
+                    {isSelected ? '−' : '+'}
                   </span>
                 </button>
               );
@@ -111,7 +109,7 @@ export const FaqSection: React.FC = () => {
                       Design Forge Studio Desk
                     </div>
                     <div className="text-[12px] text-[var(--muted-foreground)]">
-                      Delhi, India · Direct Studio Reply
+                      Replies come from the studio in Delhi
                     </div>
                   </div>
                 </div>
@@ -122,7 +120,7 @@ export const FaqSection: React.FC = () => {
 
               {/* Client Prompt Bubble */}
               <div className="rounded-none bg-[var(--shell)] border border-[var(--border)] px-5 py-4 mb-6">
-                <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
+                <div className="font-mono text-[10px] text-[var(--muted-foreground)]">
                   Client Question
                 </div>
                 <div className="mt-1 font-display text-[20px] sm:text-[22px] leading-[1.25] text-[var(--foreground)]">
@@ -148,12 +146,12 @@ export const FaqSection: React.FC = () => {
             </div>
 
             <div className="mt-8 pt-5 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-4">
-              <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--muted-foreground)]">
+              <span className="font-mono text-[11px] text-[var(--muted-foreground)]">
                 Still have a specific brief question?
               </span>
               <a
                 href={`mailto:${CONTACT_INFO.email}?subject=Question%20for%20Design%20Forge`}
-                className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[#901a1d] font-semibold hover:underline"
+                className="inline-flex items-center gap-2 font-mono text-[11px] text-[#901a1d] font-semibold hover:underline"
               >
                 <span>Write to {CONTACT_INFO.email}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />

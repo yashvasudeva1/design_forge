@@ -1,96 +1,84 @@
 import React from 'react';
+import { DelhiSkyline } from './DelhiSkyline';
 
 /**
- * The home page hero, in the Design Forge brand: full crimson, the brand
- * tagline in Anton, the vector flame-and-anvil mark, and the pixel skyline
- * from the business card along the bottom.
+ * The home page hero. One moment carries the page: "We forge." comes down on
+ * the line like a hammer on the anvil, and square, pixel-sized sparks fly off
+ * it, the same pixels the Delhi skyline below is drawn in. With reduced
+ * motion, the line is simply there and no sparks fly.
  */
 
-// Deterministic skyline so it renders the same on every load.
-const BUILDINGS: Array<[number, number]> = [
-  [64, 70], [40, 110], [72, 86], [48, 140], [88, 64], [56, 120], [36, 96], [80, 150],
-  [52, 78], [68, 128], [44, 92], [92, 112], [60, 72], [48, 136], [76, 100], [40, 84],
-  [84, 124], [56, 66], [64, 146], [44, 104], [72, 80], [52, 118],
+// Deterministic spark paths (dx, dy in px, colour, delay in ms).
+const SPARKS: Array<[number, number, string, number]> = [
+  [-150, -120, '#ffd27a', 0], [-96, -168, '#ffffff', 30], [-40, -190, '#f2a33a', 10],
+  [24, -176, '#ffd27a', 40], [88, -150, '#ffffff', 0], [146, -112, '#f2a33a', 20],
+  [196, -64, '#ffd27a', 50], [-200, -58, '#f2a33a', 35], [-128, -40, '#ffffff', 60],
+  [118, -30, '#ffd27a', 25], [60, -210, '#f2a33a', 70], [-70, -132, '#ffd27a', 45],
+  [170, -170, '#ffffff', 80], [-176, -150, '#ffd27a', 90], [10, -120, '#ffffff', 15],
+  [230, -110, '#f2a33a', 65], [-236, -96, '#ffffff', 55], [80, -88, '#ffd27a', 85],
 ];
-
-const PixelSkyline: React.FC = () => {
-  const width = BUILDINGS.reduce((sum, [w]) => sum + w + 6, 0);
-  const height = 160;
-  let x = 0;
-  const rects: React.ReactNode[] = [];
-  BUILDINGS.forEach(([w, h], i) => {
-    const top = height - h;
-    rects.push(<rect key={`b${i}`} x={x} y={top} width={w} height={h} fill="#7a1518" />);
-    // window pixels
-    for (let wy = top + 8; wy < height - 6; wy += 10) {
-      for (let wx = x + 6; wx < x + w - 6; wx += 10) {
-        if ((wx * 7 + wy * 13 + i * 31) % 5 < 2) {
-          rects.push(
-            <rect key={`w${i}-${wx}-${wy}`} x={wx} y={wy} width={4} height={4} fill="#ffffff" opacity={0.55} />,
-          );
-        }
-      }
-    }
-    x += w + 6;
-  });
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox={`0 0 ${width} ${height}`}
-      preserveAspectRatio="xMidYMax slice"
-      className="block h-[110px] sm:h-[150px] w-full"
-    >
-      {rects}
-    </svg>
-  );
-};
 
 interface BrandHeroProps {
   onStartProject: () => void;
 }
 
 export const BrandHero: React.FC<BrandHeroProps> = ({ onStartProject }) => (
-  <section aria-label="Design Forge studio introduction" className="relative bg-[#901a1d] text-white overflow-hidden">
-    <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10 pt-14 sm:pt-20 lg:pt-24 pb-10">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+  <section aria-labelledby="hero-title" className="forge-hero relative bg-[#901a1d] text-white overflow-hidden">
+    <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10 pt-14 sm:pt-20 lg:pt-24 pb-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
         <div className="lg:col-span-8">
-          <p className="brand-label text-[13px] text-white/75">Design Forge · Delhi, India</p>
-          <h1 className="mt-5 font-display text-[clamp(56px,10vw,150px)] leading-[0.92] text-white">
-            We don’t design.
-            <br />
-            We forge.
+          <h1 id="hero-title" className="font-display text-[clamp(60px,11vw,168px)] leading-[0.9] text-white">
+            <span className="block text-white/80">We don’t design.</span>
+            <span className="forge-strike relative inline-block">
+              We forge.
+              <span aria-hidden="true" className="forge-sparks">
+                {SPARKS.map(([dx, dy, c, d], i) => (
+                  <i
+                    key={i}
+                    style={
+                      {
+                        '--dx': `${dx}px`,
+                        '--dy': `${dy}px`,
+                        '--c': c,
+                        '--d': `${d}ms`,
+                      } as React.CSSProperties
+                    }
+                  />
+                ))}
+              </span>
+            </span>
           </h1>
-          <p className="mt-8 max-w-[560px] text-[17px] sm:text-[19px] leading-[1.6] text-white/85">
-            An independent studio for logos, brand identities and print, built from research and
-            made to work everywhere your brand appears.
+          <p className="mt-8 max-w-[34em] text-[17px] sm:text-[19px] leading-[1.6] text-white/85">
+            A Delhi studio for logos, brand identities and print. Every mark is drawn from research
+            and tested at every size, from a favicon to a shop sign.
           </p>
           <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
             <button
               type="button"
               onClick={onStartProject}
-              className="brand-label bg-white text-[#901a1d] text-[14px] px-7 py-4 hover:bg-[#141413] hover:text-white transition-colors cursor-pointer"
+              className="brand-label bg-white text-[#901a1d] text-[16px] px-7 py-4 hover:bg-black hover:text-white transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
               Start a project
             </button>
             <a
               href="#work"
-              className="brand-label text-[14px] text-white underline underline-offset-[6px] decoration-[1.5px] hover:text-white/75"
+              className="brand-label text-[16px] text-white underline underline-offset-[6px] decoration-[1.5px] hover:text-white/75 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
               See the work
             </a>
           </div>
         </div>
-        <div className="hidden lg:flex lg:col-span-4 justify-end">
+        <div className="hidden lg:flex lg:col-span-4 justify-end pb-4">
           <img
             src="/assets/brand/forge-mark-on-crimson.svg"
             alt=""
             aria-hidden="true"
-            className="w-[340px] h-[340px] object-contain"
+            className="forge-anvil w-[300px] h-[300px] object-contain"
             draggable={false}
           />
         </div>
       </div>
     </div>
-    <PixelSkyline />
+    <DelhiSkyline />
   </section>
 );
