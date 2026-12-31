@@ -187,7 +187,7 @@ export const ServicesAndValues: React.FC<ServicesAndValuesProps> = ({
             {CLIENT_TESTIMONIALS.map((item) => (
               <blockquote
                 key={item.id}
-                className="flex flex-col justify-between border border-[var(--border)] bg-[var(--panel)] p-5 sm:p-6 transition-all duration-300 hover:border-[#901a1d]/50 shadow-xs"
+                className="flex flex-col justify-between border border-[var(--border)] bg-[var(--panel)] p-5 sm:p-6 transition-all duration-300 hover:border-[#901a1d]/50"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
@@ -197,7 +197,7 @@ export const ServicesAndValues: React.FC<ServicesAndValuesProps> = ({
                     >
                       ★★★★★
                     </div>
-                    <span className="font-mono text-[9px] uppercase tracking-[0.12em] px-2 py-0.5 rounded-full bg-[#901a1d]/10 text-[#901a1d] font-semibold">
+                    <span className="font-mono text-[9px] uppercase tracking-[0.12em] px-2 py-0.5 rounded-none bg-[#901a1d]/10 text-[#901a1d] font-semibold">
                       Verified
                     </span>
                   </div>

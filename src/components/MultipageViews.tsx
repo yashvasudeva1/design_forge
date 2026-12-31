@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import {
+  FORGE_PROJECTS,
   CONTACT_INFO,
   FORGE_SERVICES,
   ForgeProject,
   STUDIO_VALUES,
 } from '../data/forgeData';
 import { validateProjectBrief } from '../utils/archiveLogic';
-import { MomentsPortfolioWall } from './MomentsPortfolioWall';
+import { WorkGrid } from './WorkGrid';
 import { FaqSection } from './FaqSection';
 import { PageRoute } from './TroveFooter';
 import { ForgeMark } from './Navbar';
@@ -32,7 +33,7 @@ export const AboutPage: React.FC<{
             </p>
             <h1 className="font-display text-[clamp(48px,7.8vw,116px)] leading-[0.92] tracking-[-0.035em] text-[var(--foreground)] max-w-[1200px]">
               Where Fire{' '}
-              <span className="font-editorial italic font-normal text-[#901a1d]">
+              <span className="">
                 Meets Precision.
               </span>
             </h1>
@@ -50,7 +51,7 @@ export const AboutPage: React.FC<{
                 <button
                   type="button"
                   onClick={() => onStartProject()}
-                  className="group inline-flex items-center gap-3 rounded-full bg-[#901a1d] pl-6 pr-2 py-2 text-[14px] font-nav font-semibold text-white hover:bg-[#141413] transition-colors cursor-pointer shadow-[0_12px_28px_rgba(144,26,29,0.22)]"
+                  className="group inline-flex items-center gap-3 rounded-full bg-[#901a1d] pl-6 pr-2 py-2 text-[14px] font-nav font-semibold text-white hover:bg-[#141413] transition-colors cursor-pointer"
                 >
                   <span>Start a project</span>
                   <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#141413] text-white group-hover:bg-white group-hover:text-[#141413] transition-transform duration-200 group-hover:translate-x-0.5">
@@ -68,14 +69,14 @@ export const AboutPage: React.FC<{
         <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left 6 Columns: Our Story Card + 4-Metric Strip */}
           <div className="lg:col-span-6 flex flex-col gap-6">
-            <div className="rounded-[28px] border border-[var(--border)] updraft-card-surface p-7 sm:p-10 shadow-[var(--elev-2)]">
+            <div className="rounded-none border border-[var(--border)] updraft-card-surface p-7 sm:p-10">
               <p className="text-[13px] font-medium uppercase tracking-[0.12em] text-[#901a1d]">
                 Our Story
               </p>
 
               <h2 className="mt-4 font-display text-[clamp(32px,4vw,54px)] leading-[0.98] tracking-[-0.03em] text-[var(--foreground)]">
                 Crafting excellence{' '}
-                <span className="font-editorial italic font-normal text-[#901a1d]">
+                <span className="">
                   since day one.
                 </span>
               </h2>
@@ -107,7 +108,7 @@ export const AboutPage: React.FC<{
               ].map((stat) => (
                 <div
                   key={stat.label}
-                  className="rounded-[22px] border border-[var(--border)] bg-[var(--panel)] p-5 text-center shadow-[var(--elev-1)]"
+                  className="rounded-none border border-[var(--border)] bg-[var(--panel)] p-5 text-center"
                 >
                   <div className="font-display text-3xl text-[#901a1d] tabular-nums">
                     {stat.value}
@@ -122,7 +123,7 @@ export const AboutPage: React.FC<{
 
           {/* Right 6 Columns: Uploaded Design Forge Studio Picture */}
           <div className="lg:col-span-6">
-            <figure className="rounded-[28px] overflow-hidden border border-[var(--border)] bg-[#0a0a0a] shadow-[var(--elev-4)]">
+            <figure className="rounded-none overflow-hidden border border-[var(--border)] bg-[#0a0a0a]">
               <div className="relative overflow-hidden">
                 <img
                   src="/assets/aistudio/chatgpt_image_8bcc7940.png"
@@ -154,7 +155,7 @@ export const AboutPage: React.FC<{
               </p>
               <h2 className="mt-3 font-display text-[clamp(36px,4.8vw,72px)] leading-[0.95] tracking-[-0.03em] text-[var(--foreground)]">
                 What{' '}
-                <span className="font-editorial italic font-normal text-[#901a1d]">
+                <span className="">
                   drives
                 </span>{' '}
                 us.
@@ -168,7 +169,7 @@ export const AboutPage: React.FC<{
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {STUDIO_VALUES.map((v, idx) => (
               <Reveal key={v.num} delay={idx * 80}>
-                <div className="h-full rounded-[28px] border border-[var(--border)] updraft-card-surface p-8 sm:p-10 flex flex-col justify-between shadow-[var(--elev-2)] forge-hover-lift hover:border-[#901a1d]/60">
+                <div className="h-full rounded-none border border-[var(--border)] updraft-card-surface p-8 sm:p-10 flex flex-col justify-between forge-hover-lift hover:border-[#901a1d]/60">
                   <div className="flex items-center justify-between border-b border-[var(--border)] pb-4">
                     <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#901a1d] font-semibold">
                       DF · {v.num}
@@ -196,257 +197,6 @@ export const AboutPage: React.FC<{
 };
 
 /* ============================================================================
- * CUSTOM STUDIO INSTRUMENT GRAPHICS FOR THE 6-TILE FORGE BOARD (/services)
- * Inspired by Updraft's Forecast Board (Charts, Calendar Matrix, Radar, Dial, Swatches)
- * Tile 01 embeds the official Design Forge SVG logo (ForgeMark)
- * ========================================================================== */
-const ServiceInstrumentGraphic: React.FC<{ num: string }> = ({ num }) => {
-  switch (num) {
-    case '01':
-      // Tile 01: Official Design Forge SVG Logo inside a Precision Vector Construction Grid
-      return (
-        <div className="relative h-44 w-full rounded-[20px] border border-[var(--border)] bg-[#141413] p-4 flex items-center justify-center overflow-hidden">
-          <svg
-            viewBox="0 0 320 160"
-            className="absolute inset-0 h-full w-full opacity-35 pointer-events-none"
-            aria-hidden="true"
-          >
-            <defs>
-              <pattern id="svc-grid-01" width="20" height="20" patternUnits="userSpaceOnUse">
-                <path
-                  d="M 20 0 L 0 0 0 20"
-                  fill="none"
-                  stroke="#ffffff"
-                  strokeWidth="0.4"
-                  strokeOpacity="0.25"
-                />
-              </pattern>
-            </defs>
-            <rect width="320" height="160" fill="url(#svc-grid-01)" />
-            <circle
-              cx="160"
-              cy="80"
-              r="54"
-              fill="none"
-              stroke="#901a1d"
-              strokeWidth="1.2"
-              strokeDasharray="4 3"
-            />
-            <circle
-              cx="160"
-              cy="80"
-              r="34"
-              fill="none"
-              stroke="#ffffff"
-              strokeWidth="0.75"
-              strokeOpacity="0.5"
-            />
-            <line x1="60" y1="80" x2="260" y2="80" stroke="#ffffff" strokeWidth="0.6" strokeOpacity="0.4" />
-            <line x1="160" y1="12" x2="160" y2="148" stroke="#ffffff" strokeWidth="0.6" strokeOpacity="0.4" />
-          </svg>
-
-          <div className="relative z-10 flex flex-col items-center">
-            <div className="rounded-2xl border border-white/30 bg-[#f2efe9] p-3 shadow-[0_12px_30px_rgba(144,26,29,0.5)] transition-transform duration-300 group-hover:scale-105">
-              <ForgeMark className="w-14 h-14" />
-            </div>
-          </div>
-
-          <span className="absolute top-3 left-3.5 font-mono text-[10px] uppercase tracking-[0.12em] text-white/60">
-            R = 1.618 · SVG MASTER
-          </span>
-          <span className="absolute bottom-3 right-3.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[#e15b5e]">
-            DESIGN FORGE MARK
-          </span>
-        </div>
-      );
-
-    case '02':
-      // Tile 02: Brand Identity Swatch Fan & Typography Scale
-      return (
-        <div className="relative h-44 w-full rounded-[20px] border border-[var(--border)] bg-[var(--shell)] p-4 flex items-center justify-between overflow-hidden">
-          <div className="flex items-end gap-2">
-            {[
-              { hex: '#901A1D', label: 'Crimson', h: 'h-28' },
-              { hex: '#141413', label: 'Obsidian', h: 'h-24' },
-              { hex: '#D8D2C5', label: 'Stone', h: 'h-20' },
-              { hex: '#F2EFE9', label: 'Paper', h: 'h-16' },
-            ].map((swatch) => (
-              <div
-                key={swatch.hex}
-                className="flex flex-col items-center gap-1.5"
-              >
-                <div
-                  className={`w-11 ${swatch.h} rounded-xl border border-black/15 shadow-sm transition-transform duration-300 group-hover:-translate-y-1`}
-                  style={{ backgroundColor: swatch.hex }}
-                />
-                <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-[var(--muted-foreground)]">
-                  {swatch.hex}
-                </span>
-              </div>
-            ))}
-          </div>
-
-          <div className="rounded-2xl border border-[var(--border)] bg-[var(--panel)] px-4 py-3 text-right shadow-sm">
-            <div className="font-display text-3xl leading-none text-[var(--foreground)]">
-              Aa<span className="font-editorial italic text-[#901a1d]">Bb</span>
-            </div>
-            <div className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
-              Type &amp; Color System
-            </div>
-          </div>
-        </div>
-      );
-
-    case '03':
-      // Tile 03: Updraft 7-Day Campaign Cadence Matrix (M T W T F S S)
-      return (
-        <div className="relative h-44 w-full rounded-[20px] border border-[var(--border)] bg-[var(--shell)] p-4 flex flex-col justify-between overflow-hidden">
-          <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
-            <span>Campaign Cadence</span>
-            <span className="text-[#901a1d] font-semibold">Weekly plan</span>
-          </div>
-
-          <div className="grid grid-cols-7 gap-1.5 my-auto">
-            {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((day, i) => {
-              const active = i === 1 || i === 3 || i === 4 || i === 6;
-              return (
-                <div key={`${day}-${i}`} className="flex flex-col items-center gap-1.5">
-                  <span className="font-mono text-[9px] text-[var(--muted-foreground)]">
-                    {day}
-                  </span>
-                  <div
-                    className={`h-12 w-full rounded-lg border flex items-center justify-center font-mono text-[10px] ${
-                      active
-                        ? 'border-[#901a1d] bg-[#901a1d] text-white font-semibold shadow-sm'
-                        : 'border-[var(--border)] bg-[var(--panel)] text-[var(--muted-foreground)]'
-                    }`}
-                  >
-                    {active ? '✦' : '·'}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
-            <span>Reels · Carousels · Stories</span>
-            <span>4:5 &amp; 9:16</span>
-          </div>
-        </div>
-      );
-
-    case '04':
-      // Tile 04: UI/UX Rising Conversion Bar Telemetry
-      return (
-        <div className="relative h-44 w-full rounded-[20px] border border-[var(--border)] bg-[var(--shell)] p-4 flex flex-col justify-between overflow-hidden">
-          <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
-            <span>Interface Flow</span>
-            <span className="text-[#901a1d] font-semibold">Figma Prototype</span>
-          </div>
-
-          <div className="flex items-end justify-between gap-2.5 h-24 pt-2 px-1">
-            {[
-              { label: 'W1', h: '38%', active: false },
-              { label: 'W2', h: '54%', active: false },
-              { label: 'W3', h: '72%', active: false },
-              { label: 'W4', h: '88%', active: true },
-              { label: 'W5', h: '100%', active: true },
-            ].map((bar) => (
-              <div
-                key={bar.label}
-                className="flex-1 h-full flex flex-col justify-end items-center gap-1"
-              >
-                <div
-                  className={`w-full rounded-t-lg transition-all duration-500 ${
-                    bar.active ? 'bg-[#901a1d]' : 'bg-[var(--foreground)]/20'
-                  }`}
-                  style={{ height: bar.h }}
-                />
-                <span className="font-mono text-[9px] text-[var(--muted-foreground)]">
-                  {bar.label}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-      );
-
-    case '05':
-      // Tile 05: Semicircular Print DPI & Bleed Precision Dial
-      return (
-        <div className="relative h-44 w-full rounded-[20px] border border-[var(--border)] bg-[var(--shell)] p-4 flex flex-col items-center justify-between overflow-hidden">
-          <div className="w-full flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
-            <span>CMYK + Pantone</span>
-            <span className="text-[#901a1d] font-semibold">300 DPI Press</span>
-          </div>
-
-          <svg viewBox="0 0 200 100" className="w-44 h-24 overflow-visible">
-            <path
-              d="M 20 88 A 80 80 0 0 1 180 88"
-              fill="none"
-              stroke="currentColor"
-              strokeOpacity="0.15"
-              strokeWidth="12"
-              strokeLinecap="round"
-            />
-            <path
-              d="M 20 88 A 80 80 0 0 1 168 46"
-              fill="none"
-              stroke="#901a1d"
-              strokeWidth="12"
-              strokeLinecap="round"
-            />
-            <text
-              x="100"
-              y="82"
-              textAnchor="middle"
-              className="font-display text-[22px] fill-current"
-            >
-              ΔE &lt; 1.0
-            </text>
-          </svg>
-
-          <div className="w-full flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
-            <span>3mm Bleed &amp; Crop Marks</span>
-            <span>Menus · Banners</span>
-          </div>
-        </div>
-      );
-
-    default:
-      // Tile 06: Design Consultancy Brand Positioning Radar
-      return (
-        <div className="relative h-44 w-full rounded-[20px] border border-[var(--border)] bg-[var(--shell)] p-4 flex items-center justify-between overflow-hidden">
-          <svg viewBox="0 0 140 140" className="w-32 h-32 mx-auto">
-            <circle cx="70" cy="70" r="56" fill="none" stroke="currentColor" strokeOpacity="0.16" strokeWidth="1" />
-            <circle cx="70" cy="70" r="36" fill="none" stroke="currentColor" strokeOpacity="0.16" strokeWidth="1" />
-            <line x1="70" y1="10" x2="70" y2="130" stroke="currentColor" strokeOpacity="0.16" strokeWidth="1" />
-            <line x1="10" y1="70" x2="130" y2="70" stroke="currentColor" strokeOpacity="0.16" strokeWidth="1" />
-            <polygon
-              points="70,20 118,58 98,114 34,98 28,48"
-              fill="rgba(144, 26, 29, 0.20)"
-              stroke="#901a1d"
-              strokeWidth="2"
-            />
-            <circle cx="70" cy="20" r="3.5" fill="#901a1d" />
-            <circle cx="118" cy="58" r="3.5" fill="#901a1d" />
-            <circle cx="98" cy="114" r="3.5" fill="#901a1d" />
-            <circle cx="34" cy="98" r="3.5" fill="#901a1d" />
-            <circle cx="28" cy="48" r="3.5" fill="#901a1d" />
-          </svg>
-          <div className="hidden sm:flex flex-col gap-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--muted-foreground)] pr-2">
-            <span className="text-[var(--foreground)] font-semibold">Audit Axes</span>
-            <span>· Positioning</span>
-            <span>· Typography</span>
-            <span>· Recall</span>
-            <span className="text-[#901a1d] font-semibold">· Authority</span>
-          </div>
-        </div>
-      );
-  }
-};
-
-/* ============================================================================
  * SERVICES PAGE (/services)
  * Updraft's "The Forecast Board" -> "The Forge Board: One Studio, Six Disciplines"
  * ========================================================================== */
@@ -467,7 +217,7 @@ export const ServicesPage: React.FC<{
             </p>
             <h1 className="font-display text-[clamp(46px,7.5vw,112px)] leading-[0.92] tracking-[-0.035em] text-[var(--foreground)] max-w-[1240px]">
               One studio,{' '}
-              <span className="font-editorial italic font-normal text-[#901a1d]">
+              <span className="">
                 six disciplines.
               </span>
             </h1>
@@ -485,7 +235,7 @@ export const ServicesPage: React.FC<{
                 <button
                   type="button"
                   onClick={() => onNavigate('/portfolio')}
-                  className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--panel)] px-5 py-3 text-[13px] font-nav font-semibold text-[var(--foreground)] hover:border-[#901a1d] hover:text-[#901a1d] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-none border border-[var(--border-strong)] bg-[var(--panel)] px-5 py-3 text-[13px] font-nav font-semibold text-[var(--foreground)] hover:border-[#901a1d] hover:text-[#901a1d] transition-colors cursor-pointer"
                 >
                   <span>Inspect all completed works</span>
                   <ArrowUpRight className="w-4 h-4 text-[#901a1d]" />
@@ -504,7 +254,7 @@ export const ServicesPage: React.FC<{
               const isExpanded = expandedSlug === service.slug;
               return (
                 <Reveal key={service.num} delay={idx * 70} className="h-full">
-                  <article id={service.slug} className="scroll-mt-24 group h-full rounded-[28px] border border-[var(--border)] updraft-card-surface p-6 sm:p-7 flex flex-col justify-between shadow-[var(--elev-2)] transition-all duration-300 hover:shadow-[var(--elev-4)] hover:border-[#901a1d]/60">
+                  <article id={service.slug} className="scroll-mt-24 group h-full rounded-none border border-[var(--border)] updraft-card-surface p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 hover:border-[#901a1d]/60">
                     {/* Card Top Content */}
                     <div className="flex-1 flex flex-col">
                       <div className="flex items-center justify-between pb-4 mb-4 border-b border-[var(--border)] font-mono text-[11px] uppercase tracking-[0.12em]">
@@ -518,7 +268,7 @@ export const ServicesPage: React.FC<{
 
                       {/* Fixed-Height Stage: Toggles Between Studio Instrument & Deliverables List */}
                       {isExpanded ? (
-                        <div className="h-44 w-full rounded-[20px] border border-[#901a1d]/35 bg-[var(--shell)] p-4 flex flex-col justify-between">
+                        <div className="h-44 w-full rounded-none border border-[#901a1d]/35 bg-[var(--shell)] p-4 flex flex-col justify-between">
                           <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-[#901a1d] pb-2 border-b border-[var(--border)]">
                             <span className="font-semibold">Included Deliverables</span>
                             <span>{service.timeline}</span>
@@ -538,7 +288,11 @@ export const ServicesPage: React.FC<{
                           </div>
                         </div>
                       ) : (
-                        <ServiceInstrumentGraphic num={service.num} />
+                        <div className="h-[160px] flex items-end border-b border-[var(--border)] pb-4">
+                          <span className="font-display text-[64px] leading-none tracking-[-0.04em] text-[#901a1d]">
+                            {service.num}
+                          </span>
+                        </div>
                       )}
 
                       {/* Title & Uniform-Height Description */}
@@ -606,16 +360,24 @@ export const ServicesPage: React.FC<{
 export const PortfolioPage: React.FC<{
   onSelectProject: (project: ForgeProject) => void;
   onStartProject: (service?: string) => void;
-}> = ({ onSelectProject, onStartProject }) => {
-  return (
-    <div>
-      <MomentsPortfolioWall
+  onOpenCaseStudy: (slug: string) => void;
+}> = ({ onSelectProject, onOpenCaseStudy }) => (
+  <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10 pt-16 sm:pt-24 pb-20 lg:pb-28">
+    <h1 className="font-display text-[clamp(38px,5.6vw,88px)] leading-[1.03] tracking-[-0.035em] text-[var(--foreground)]">
+      Portfolio
+    </h1>
+    <p className="mt-5 max-w-[640px] text-[17px] leading-[1.6] text-[var(--muted-foreground)]">
+      {FORGE_PROJECTS.length} logo, branding, print and digital projects for clients in Delhi and beyond.
+    </p>
+    <div className="mt-12 border-t border-[var(--border)] pt-10">
+      <WorkGrid
+        projects={FORGE_PROJECTS}
         onSelectProject={onSelectProject}
-        onStartProject={onStartProject}
+        onOpenCaseStudy={onOpenCaseStudy}
       />
     </div>
-  );
-};
+  </div>
+);
 
 /* ============================================================================
  * CONTACT PAGE (/contact)
@@ -690,7 +452,7 @@ export const ContactPage: React.FC<{
             </p>
             <h1 className="font-display text-[clamp(48px,7.8vw,116px)] leading-[0.92] tracking-[-0.035em] text-[var(--foreground)] max-w-[1200px]">
               Let’s forge{' '}
-              <span className="font-editorial italic font-normal text-[#901a1d]">
+              <span className="">
                 your brand.
               </span>
             </h1>
@@ -715,7 +477,7 @@ export const ContactPage: React.FC<{
       <section className="py-8 lg:py-12">
         <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
           {/* Left 7 Columns: Validated Project Brief Form in Rounded-3xl Contour Card */}
-          <div className="lg:col-span-7 rounded-[28px] border border-[var(--border)] updraft-card-surface p-7 sm:p-10 shadow-[var(--elev-2)]">
+          <div className="lg:col-span-7 rounded-none border border-[var(--border)] updraft-card-surface p-7 sm:p-10">
             <p className="text-[13px] font-medium uppercase tracking-[0.12em] text-[#901a1d]">
               Commission Intake
             </p>
@@ -724,7 +486,7 @@ export const ContactPage: React.FC<{
             </h2>
 
             {submitted ? (
-              <div className="mt-8 rounded-[22px] border border-[#901a1d] bg-[var(--secondary)] p-8">
+              <div className="mt-8 rounded-none border border-[#901a1d] bg-[var(--secondary)] p-8">
                 <div className="flex items-center gap-3 text-[#901a1d]">
                   <CheckCircle2 className="w-6 h-6 shrink-0" />
                   <h3 className="font-display text-2xl text-[var(--foreground)]">
@@ -744,7 +506,7 @@ export const ContactPage: React.FC<{
                     setCompany('');
                     setMessage('');
                   }}
-                  className="mt-6 rounded-full bg-[#901a1d] text-white font-nav font-semibold text-[13px] px-6 py-3 cursor-pointer"
+                  className="mt-6 rounded-none bg-[#901a1d] text-white font-nav font-semibold text-[13px] px-6 py-3 cursor-pointer"
                 >
                   Submit Another Brief
                 </button>
@@ -765,7 +527,7 @@ export const ContactPage: React.FC<{
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="John Doe"
-                      className="mt-1.5 w-full rounded-xl border border-[var(--border)] bg-[var(--shell)] px-4 py-3 text-base sm:text-sm text-[var(--foreground)] focus:border-[#901a1d] focus:outline-none"
+                      className="mt-1.5 w-full rounded-none border border-[var(--border)] bg-[var(--shell)] px-4 py-3 text-base sm:text-sm text-[var(--foreground)] focus:border-[#901a1d] focus:outline-none"
                     />
                     {errors.name && (
                       <p className="mt-1 font-mono text-[11px] text-[#901a1d]">{errors.name}</p>
@@ -785,7 +547,7 @@ export const ContactPage: React.FC<{
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="john@company.com"
-                      className="mt-1.5 w-full rounded-xl border border-[var(--border)] bg-[var(--shell)] px-4 py-3 text-base sm:text-sm text-[var(--foreground)] focus:border-[#901a1d] focus:outline-none"
+                      className="mt-1.5 w-full rounded-none border border-[var(--border)] bg-[var(--shell)] px-4 py-3 text-base sm:text-sm text-[var(--foreground)] focus:border-[#901a1d] focus:outline-none"
                     />
                     {errors.email && (
                       <p className="mt-1 font-mono text-[11px] text-[#901a1d]">{errors.email}</p>
@@ -807,7 +569,7 @@ export const ContactPage: React.FC<{
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
                       placeholder="Your Company Ltd."
-                      className="mt-1.5 w-full rounded-xl border border-[var(--border)] bg-[var(--shell)] px-4 py-3 text-base sm:text-sm text-[var(--foreground)] focus:border-[#901a1d] focus:outline-none"
+                      className="mt-1.5 w-full rounded-none border border-[var(--border)] bg-[var(--shell)] px-4 py-3 text-base sm:text-sm text-[var(--foreground)] focus:border-[#901a1d] focus:outline-none"
                     />
                   </div>
 
@@ -822,7 +584,7 @@ export const ContactPage: React.FC<{
                       id="contact-service"
                       value={service}
                       onChange={(e) => setService(e.target.value)}
-                      className="mt-1.5 w-full rounded-xl border border-[var(--border)] bg-[var(--shell)] px-4 py-3 text-base sm:text-sm text-[var(--foreground)] focus:border-[#901a1d] focus:outline-none"
+                      className="mt-1.5 w-full rounded-none border border-[var(--border)] bg-[var(--shell)] px-4 py-3 text-base sm:text-sm text-[var(--foreground)] focus:border-[#901a1d] focus:outline-none"
                     >
                       {FORGE_SERVICES.map((s) => (
                         <option key={s.num} value={s.title}>
@@ -846,7 +608,7 @@ export const ContactPage: React.FC<{
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Tell us about your project, goals, timeline, and budget..."
-                    className="mt-1.5 w-full rounded-xl border border-[var(--border)] bg-[var(--shell)] p-4 text-base sm:text-sm text-[var(--foreground)] focus:border-[#901a1d] focus:outline-none"
+                    className="mt-1.5 w-full rounded-none border border-[var(--border)] bg-[var(--shell)] p-4 text-base sm:text-sm text-[var(--foreground)] focus:border-[#901a1d] focus:outline-none"
                   />
                   {errors.message && (
                     <p className="mt-1 font-mono text-[11px] text-[#901a1d]">{errors.message}</p>
@@ -856,7 +618,7 @@ export const ContactPage: React.FC<{
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="group w-full inline-flex items-center justify-between rounded-full bg-[#901a1d] pl-6 pr-2 py-2.5 text-[14px] font-nav font-semibold text-white hover:bg-[#141413] disabled:opacity-60 disabled:cursor-not-allowed transition-colors cursor-pointer shadow-[0_12px_28px_rgba(144,26,29,0.22)]"
+                  className="group w-full inline-flex items-center justify-between rounded-full bg-[#901a1d] pl-6 pr-2 py-2.5 text-[14px] font-nav font-semibold text-white hover:bg-[#141413] disabled:opacity-60 disabled:cursor-not-allowed transition-colors cursor-pointer"
                 >
                   <span>{submitting ? 'Transmitting to Studio...' : 'Send Message'}</span>
                   <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#141413] text-white group-hover:bg-white group-hover:text-[#141413] transition-colors">
@@ -874,7 +636,7 @@ export const ContactPage: React.FC<{
 
           {/* Right 5 Columns: Direct Contact, Working Hours, 24-48h Response */}
           <div className="lg:col-span-5 flex flex-col gap-6">
-            <div className="rounded-[28px] border border-[var(--border)] updraft-card-surface p-7 sm:p-8 shadow-[var(--elev-2)]">
+            <div className="rounded-none border border-[var(--border)] updraft-card-surface p-7 sm:p-8">
               <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#901a1d]">
                 Direct Contact
               </h3>
@@ -904,7 +666,7 @@ export const ContactPage: React.FC<{
                 <div>
                   <a
                     href={CONTACT_INFO.callLink}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#901a1d] px-5 py-2.5 text-[13px] font-semibold text-white hover:bg-black dark:hover:bg-white dark:hover:text-black transition-colors"
+                    className="inline-flex items-center gap-2 rounded-none bg-[#901a1d] px-5 py-2.5 text-[13px] font-semibold text-white hover:bg-black dark:hover:bg-white dark:hover:text-black transition-colors"
                   >
                     Book a 20-minute call
                     <ArrowUpRight className="w-4 h-4" />
@@ -913,7 +675,7 @@ export const ContactPage: React.FC<{
               </div>
             </div>
 
-            <div className="rounded-[28px] border border-[var(--border)] updraft-card-surface p-7 sm:p-8 shadow-[var(--elev-2)]">
+            <div className="rounded-none border border-[var(--border)] updraft-card-surface p-7 sm:p-8">
               <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#901a1d]">
                 Working Hours
               </h3>
@@ -939,13 +701,13 @@ export const ContactPage: React.FC<{
             </div>
 
             <div className="grid grid-cols-2 gap-4">
-              <div className="rounded-[24px] bg-[#901a1d] text-white p-6 shadow-[var(--elev-2)]">
+              <div className="rounded-none bg-[#901a1d] text-white p-6">
                 <div className="font-display text-3xl">24-48h</div>
                 <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.1em] text-white/85">
                   Average Response Time
                 </p>
               </div>
-              <div className="rounded-[24px] border border-[var(--border)] bg-[var(--panel)] p-6 shadow-[var(--elev-2)]">
+              <div className="rounded-none border border-[var(--border)] bg-[var(--panel)] p-6">
                 <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--muted-foreground)]">
                   Based In
                 </div>
@@ -978,7 +740,7 @@ export const LegalPage: React.FC<{
   return (
     <section className="pt-12 pb-24">
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <div className="lg:col-span-8 rounded-[28px] border border-[var(--border)] updraft-card-surface p-8 sm:p-12 shadow-[var(--elev-2)]">
+        <div className="lg:col-span-8 rounded-none border border-[var(--border)] updraft-card-surface p-8 sm:p-12">
           <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#901a1d]">
             Design Forge Studio · Legal Colophon
           </span>
@@ -1010,7 +772,7 @@ export const LegalPage: React.FC<{
             <button
               type="button"
               onClick={() => onNavigate('/')}
-              className="rounded-full bg-[#901a1d] text-white font-nav font-semibold text-[13px] px-6 py-3 cursor-pointer"
+              className="rounded-none bg-[#901a1d] text-white font-nav font-semibold text-[13px] px-6 py-3 cursor-pointer"
             >
               ← Return to Home
             </button>

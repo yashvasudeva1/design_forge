@@ -94,7 +94,7 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ slug, onNavigate, 
       {/* Lead image, in the same frame every case study uses */}
       <Reveal>
         <figure className="mx-auto mt-12 w-full max-w-[1200px] px-4 sm:px-6 lg:px-10">
-          <div className="overflow-hidden rounded-[28px] bg-[#141413] aspect-[16/10] shadow-[var(--elev-3)]">
+          <div className="overflow-hidden rounded-none bg-[#141413] aspect-[16/10]">
             <img
               src={hero}
               alt={`${project.title}, ${project.category.toLowerCase()} work by Design Forge for ${project.client}`}
@@ -118,7 +118,7 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ slug, onNavigate, 
             <ul className="mt-5 divide-y divide-[var(--border)] border-y border-[var(--border)]">
               {project.what.map((item, i) => (
                 <li key={item} className="flex gap-5 py-4 text-[17px] text-[var(--foreground)]">
-                  <span className="font-editorial italic text-[#901a1d] w-6 shrink-0">{i + 1}</span>
+                  <span className=" text-[#901a1d] w-6 shrink-0">{i + 1}</span>
                   {item}
                 </li>
               ))}
@@ -151,7 +151,7 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ slug, onNavigate, 
               {swatches.map((hex) => (
                 <div key={hex} className="flex-1">
                   <div
-                    className="aspect-square rounded-[16px] border border-[var(--border)]"
+                    className="aspect-square rounded-none border border-[var(--border)]"
                     style={{ backgroundColor: hex }}
                   />
                   <p className="mt-2 text-[12px] uppercase tracking-[0.08em] text-[var(--muted-foreground)] tabular-nums">
@@ -165,7 +165,7 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ slug, onNavigate, 
           {project.originalImage && (
             <section>
               <Label>The artwork</Label>
-              <div className="mt-5 overflow-hidden rounded-[20px] border border-[var(--border)] bg-[var(--panel)] p-6 aspect-square flex items-center justify-center">
+              <div className="mt-5 overflow-hidden rounded-none border border-[var(--border)] bg-[var(--panel)] p-6 aspect-square flex items-center justify-center">
                 <img
                   src={project.originalImage}
                   alt={`${project.title} artwork`}
@@ -188,7 +188,7 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ slug, onNavigate, 
               `Interested in a project like "${project.title}".`,
             )
           }
-          className="text-left rounded-[28px] bg-[#901a1d] p-8 sm:p-10 text-white hover:bg-black transition-colors"
+          className="text-left rounded-none bg-[#901a1d] p-8 sm:p-10 text-white hover:bg-black transition-colors"
         >
           <span className="text-[13px] uppercase tracking-[0.12em] text-white/70">Start a project</span>
           <span className="mt-3 flex items-center justify-between gap-4 font-display text-[28px] sm:text-[34px] tracking-[-0.02em]">
@@ -200,7 +200,7 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ slug, onNavigate, 
           <a
             href={`/work/${next.caseStudy!.slug}`}
             onClick={(e) => go(e, `/work/${next.caseStudy!.slug}`)}
-            className="rounded-[28px] border border-[var(--border)] p-8 sm:p-10 hover:border-[#901a1d] transition-colors"
+            className="rounded-none border border-[var(--border)] p-8 sm:p-10 hover:border-[#901a1d] transition-colors"
           >
             <span className="text-[13px] uppercase tracking-[0.12em] text-[var(--muted-foreground)]">Next case study</span>
             <span className="mt-3 flex items-center justify-between gap-4 font-display text-[28px] sm:text-[34px] tracking-[-0.02em] text-[var(--foreground)]">
