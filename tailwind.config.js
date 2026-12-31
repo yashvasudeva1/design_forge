@@ -18,11 +18,14 @@ export default {
         'forge-crimson': '#901a1d',
         'forge-crimson-dark': '#6b1315',
         'forge-crimson-light': '#b52025',
+        // crimson is too dark to read as text on black; this is the text-safe tint
+        'forge-ember': '#e5484d',
       },
       fontFamily: {
         // Override default font-sans so nothing falls back to system-ui/Inter accidentally
         'sans': ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
         'display': ['Fraunces', 'Georgia', 'serif'],
+        'cinzel': ['Cinzel', 'Fraunces', 'Georgia', 'serif'],
         'heading': ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
         'body': ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
         'mono': ['JetBrains Mono', 'monospace'],

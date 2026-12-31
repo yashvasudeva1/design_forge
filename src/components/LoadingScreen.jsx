@@ -18,7 +18,7 @@ const LoadingScreen = ({ onComplete }) => {
   useEffect(() => {
     let frame
     let start = null
-    const duration = 2000
+    const duration = 1100
     let completed = false
 
     const finish = () => {
@@ -48,7 +48,7 @@ const LoadingScreen = ({ onComplete }) => {
     frame = requestAnimationFrame(animate)
 
     // Safety timeout in case requestAnimationFrame is throttled/paused on mobile
-    const safetyTimer = setTimeout(finish, 2800)
+    const safetyTimer = setTimeout(finish, 1900)
 
     return () => {
       cancelAnimationFrame(frame)
@@ -108,13 +108,11 @@ const LoadingScreen = ({ onComplete }) => {
             transition={{ duration: 0.5, ease: 'easeOut' }}
             className="relative z-10 flex flex-col items-center gap-10"
           >
-            <div style={{ position: 'relative', width: 500, height: 500 }}>
+            <div style={{ position: 'relative', width: 'min(500px, 75vw)' }}>
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox={`0 0 ${VB_W} ${VB_H}`}
-                width="500"
-                height="500"
-                style={{ display: 'block', overflow: 'visible' }}
+                style={{ display: 'block', width: '100%', overflow: 'visible' }}
               >
                 <defs>
                   {/* Clip path = the DF logo shape. Only water inside it is visible. */}

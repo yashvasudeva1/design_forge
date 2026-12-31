@@ -1,27 +1,49 @@
-import { useState, lazy, Suspense } from 'react'
+import { useState, useEffect, lazy, Suspense } from 'react'
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 
 import LoadingScreen from './components/LoadingScreen'
+import { jumpTo, startSmoothScroll } from './lib/smoothScroll'
+
+const pages = {
+  '/': () => import('./pages/Home'),
+  '/about': () => import('./pages/About'),
+  '/services': () => import('./pages/Services'),
+  '/portfolio': () => import('./pages/Portfolio'),
+  '/contact': () => import('./pages/Contact'),
+}
 
 // Lazy load pages
-const Home      = lazy(() => import('./pages/Home'))
-const About     = lazy(() => import('./pages/About'))
-const Services  = lazy(() => import('./pages/Services'))
-const Portfolio = lazy(() => import('./pages/Portfolio'))
-const Contact   = lazy(() => import('./pages/Contact'))
+const Home      = lazy(pages['/'])
+const About     = lazy(pages['/about'])
+const Services  = lazy(pages['/services'])
+const Portfolio = lazy(pages['/portfolio'])
+const Contact   = lazy(pages['/contact'])
 
-// Page transition wrapper
+// A failed early fetch is harmless: the route asks for the page again.
+const preload = (load) => load?.().catch(() => {})
+
+// Fetch the first page while the intro plays instead of after it.
+preload(pages[window.location.pathname])
+
+// A crimson shutter closes over the old page and lifts off the new one.
+const shutter = {
+  initial: { scaleY: 1, originY: 0 },
+  animate: { scaleY: 0, originY: 0 },
+  exit: { scaleY: 1, originY: 1 },
+}
+
 const PageWrapper = ({ children }) => (
-  <motion.div
-    initial={{ opacity: 0, y: 16 }}
-    animate={{ opacity: 1, y: 0 }}
-    exit={{ opacity: 0, y: -8 }}
-    transition={{ duration: 0.45, ease: [0.76, 0, 0.24, 1] }}
-  >
+  <motion.div initial="initial" animate="animate" exit="exit">
     {children}
+    <motion.div
+      aria-hidden="true"
+      variants={shutter}
+      transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
+      className="fixed inset-0 z-[60] bg-forge-crimson pointer-events-none"
+    />
   </motion.div>
 )
 
@@ -29,7 +51,7 @@ const PageWrapper = ({ children }) => (
 const AnimatedRoutes = () => {
   const location = useLocation()
   return (
-    <AnimatePresence mode="wait">
+    <AnimatePresence mode="wait" onExitComplete={() => jumpTo(0)}>
       <Routes location={location} key={location.pathname}>
         <Route path="/" element={<PageWrapper><Suspense fallback={null}><Home /></Suspense></PageWrapper>} />
         <Route path="/about" element={<PageWrapper><Suspense fallback={null}><About /></Suspense></PageWrapper>} />
@@ -44,8 +66,17 @@ const AnimatedRoutes = () => {
 function App() {
   const [loading, setLoading] = useState(true)
 
+  useEffect(startSmoothScroll, [])
+
+  // Once the first page has settled, fetch the rest so moving between pages is instant.
+  useEffect(() => {
+    if (loading) return
+    const timer = setTimeout(() => Object.values(pages).forEach(preload), 3000)
+    return () => clearTimeout(timer)
+  }, [loading])
+
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       {/* Global fluid cursor effect removed */}
 
       {/* Noise overlay */}
@@ -64,7 +95,7 @@ function App() {
           <Footer />
         </BrowserRouter>
       )}
-    </>
+    </MotionConfig>
   )
 }
 

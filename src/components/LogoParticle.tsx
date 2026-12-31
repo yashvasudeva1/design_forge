@@ -761,9 +761,15 @@ export default function ParticleImage(__props) {
             }
             ctx.putImageData(idata, 0, 0)
         }
-        draw()
+        // Only runs while on screen; the particles carry on from where they were.
+        const io = new IntersectionObserver(([entry]) => {
+            cancelAnimationFrame(animRef.current)
+            if (entry.isIntersecting) draw()
+        })
+        io.observe(canvas)
         return () => {
-            if (animRef.current) cancelAnimationFrame(animRef.current)
+            io.disconnect()
+            cancelAnimationFrame(animRef.current)
         }
     }, [])
     const onMouseMove = (e) => {

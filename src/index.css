@@ -18,6 +18,7 @@
 
   /* ── Font stacks ────────────────────────────────────────── */
   --font-display: 'Fraunces', Georgia, serif;
+  --font-cinzel:  'Cinzel', 'Fraunces', Georgia, serif;
   --font-body:    'Plus Jakarta Sans', system-ui, sans-serif;
   --font-mono:    'JetBrains Mono', monospace;
 }
@@ -30,7 +31,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   font-size: 16px;
 }
 
@@ -62,9 +62,9 @@ html {
 }
 
 /* ─── Focus Visible (Accessibility) ──────────────────────── */
-/* Provide a clear crimson outline for keyboard users */
+/* currentColor stays visible on black, white and crimson sections alike */
 :focus-visible {
-  outline: 2px solid var(--crimson);
+  outline: 2px solid currentColor;
   outline-offset: 3px;
 }
 
@@ -75,9 +75,21 @@ html {
 
 /* ─── Typography ──────────────────────────────────────── */
 .font-display { font-family: var(--font-display); }
+.font-cinzel  { font-family: var(--font-cinzel); }
 .font-heading { font-family: var(--font-body); }
 .font-body    { font-family: var(--font-body); }
 .font-mono    { font-family: var(--font-mono); }
+
+/* Debossed / Chiseled Letterpress Depth Effect */
+.deboss-depth {
+  font-family: var(--font-cinzel);
+  color: #0b0b0b;
+  text-shadow:
+    0 1.5px 1px rgba(255, 255, 255, 0.16),
+    0 3px 6px rgba(255, 255, 255, 0.05),
+    0 -1.5px 1px rgba(0, 0, 0, 0.95),
+    0 -4px 12px rgba(0, 0, 0, 0.98);
+}
 
 /* ─── Layout ──────────────────────────────────────────── */
 .page-section {
@@ -143,114 +155,35 @@ html {
   background-clip: text;
 }
 
-/* ─── Display Headlines ───────────────────────────────── */
-/*
-  Two genuinely distinct typographic voices, not just size scaling:
-    hero (xl)     — weight 400, opsz 72 → elegant, refined, editorial
-    sections (lg) — weight 600, opsz 36 → assertive, grounded, distinct
-*/
-.headline-xl {
-  font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(3rem, 10vw, 9rem);
-  line-height: 0.94;
-  letter-spacing: -0.025em;
-  font-variation-settings: 'opsz' 72;
-}
-
-.headline-lg {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(2rem, 6vw, 5rem);
-  line-height: 1.0;
-  letter-spacing: -0.02em;
-  font-variation-settings: 'opsz' 36;
-}
-
-.headline-md {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(1.5rem, 4vw, 3rem);
-  line-height: 1.08;
-  letter-spacing: -0.015em;
-  font-variation-settings: 'opsz' 18;
-}
-
-/* ─── Label / Eyebrow ─────────────────────────────────── */
-.label {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--crimson);
-}
-
 /* ─── Buttons ─────────────────────────────────────────── */
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.6rem;
-  font-family: var(--font-body);
+  min-height: 3.25rem;
+  padding: 0 1.75rem;
   font-weight: 600;
-  font-size: 0.85rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  border: none;
-  outline: none;
-  transition: all 0.3s ease;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
+.btn svg { transition: transform 0.25s ease; }
+.btn:hover svg { transform: translateX(4px); }
 
-.btn-primary {
-  background: var(--crimson);
-  color: var(--white);
-  padding: 1rem 2.5rem;
-  position: relative;
-  overflow: hidden;
-}
-
-.btn-primary::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--crimson-light);
-  transform: translateX(-101%);
-  transition: transform 0.4s cubic-bezier(0.76, 0, 0.24, 1);
-}
-
-.btn-primary:hover::before {
-  transform: translateX(0);
-}
-
-.btn-primary span { position: relative; z-index: 1; }
-
-.btn-outline {
-  background: transparent;
-  color: var(--white);
-  padding: 1rem 2.5rem;
-  border: 1px solid var(--border);
-  position: relative;
-  overflow: hidden;
-}
-
-.btn-outline::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--crimson);
-  transform: translateX(-101%);
-  transition: transform 0.4s cubic-bezier(0.76, 0, 0.24, 1);
-}
-
-.btn-outline:hover { border-color: var(--crimson); }
-.btn-outline:hover::before { transform: translateX(0); }
-.btn-outline span { position: relative; z-index: 1; }
+.btn-white   { --btn-bg: #fff; --btn-fg: #000; }
+.btn-black   { --btn-bg: #000; --btn-fg: #fff; }
+.btn-crimson { --btn-bg: var(--crimson); --btn-fg: #fff; }
+.btn-white:hover   { --btn-bg: #000; --btn-fg: #fff; }
+.btn-black:hover   { --btn-bg: #fff; --btn-fg: #000; }
+.btn-crimson:hover { --btn-bg: #fff; --btn-fg: #000; }
 
 /* ─── Input Fields ─────────────────────────────────────── */
 .forge-input {
   width: 100%;
   background: transparent;
   border: none;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
   color: var(--white);
   font-family: var(--font-body);
   font-size: 1rem;
@@ -260,11 +193,11 @@ html {
 }
 
 .forge-input::placeholder {
-  color: var(--muted);
+  color: #949494;
 }
 
 .forge-input:focus {
-  border-color: var(--crimson);
+  border-color: var(--white);
 }
 
 .forge-select {
@@ -288,7 +221,7 @@ html {
   width: 100%;
   background: transparent;
   border: none;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
   color: var(--white);
   font-family: var(--font-body);
   font-size: 1rem;
@@ -298,24 +231,8 @@ html {
   transition: border-color 0.3s ease;
 }
 
-.forge-textarea::placeholder { color: var(--muted); }
-.forge-textarea:focus { border-color: var(--crimson); }
-
-/* ─── Marquee ──────────────────────────────────────────── */
-.marquee-wrapper {
-  overflow: hidden;
-  white-space: nowrap;
-}
-
-.marquee-track {
-  display: inline-flex;
-  animation: marquee 30s linear infinite;
-}
-
-@keyframes marquee {
-  0%   { transform: translateX(0%); }
-  100% { transform: translateX(-50%); }
-}
+.forge-textarea::placeholder { color: #949494; }
+.forge-textarea:focus { border-color: var(--white); }
 
 /* ─── Scrollbar Hide ──────────────────────────────────── */
 .scrollbar-hide {
@@ -324,45 +241,6 @@ html {
 }
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
-}
-
-/* ─── Grid Lines ────────────────────────────────────────── */
-.grid-overlay {
-  display: none;
-}
-
-/* ─── Nav ───────────────────────────────────────────────── */
-.nav-link {
-  font-family: var(--font-body);
-  font-size: 0.8rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-  text-decoration: none;
-  transition: color 0.3s ease;
-  position: relative;
-}
-
-.nav-link:hover,
-.nav-link.active {
-  color: var(--white);
-}
-
-.nav-link::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: -2px;
-  width: 0;
-  height: 1px;
-  background: var(--crimson);
-  transition: width 0.3s ease;
-}
-
-.nav-link:hover::after,
-.nav-link.active::after {
-  width: 100%;
 }
 
 /* ─── Portfolio ──────────────────────────────────────────── */
@@ -481,36 +359,87 @@ html {
   color: var(--white);
 }
 
-/* ─── Service Item ───────────────────────────────────────── */
-.service-row {
-  border-top: 1px solid var(--border);
-  transition: background 0.3s ease;
+/* ─── Display type (matches the logo lettering) ───────── */
+.display {
+  font-family: 'League Spartan', var(--font-body);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.84;
+  letter-spacing: -0.045em;
 }
 
-.service-row:last-child {
-  border-bottom: 1px solid var(--border);
+.container-wide {
+  width: 100%;
+  max-width: 1680px;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 2.6vw, 2.75rem);
 }
 
-.service-row:hover {
-  background: rgba(144, 26, 29, 0.04);
+/* Clips a line while it rises into place */
+.line-mask {
+  display: block;
+  overflow: hidden;
+  padding-top: 0.06em;
+  margin-top: -0.06em;
 }
 
-/* ─── Process Step ───────────────────────────────────────── */
-.process-number {
-  font-family: var(--font-display);
-  font-size: clamp(2.5rem, 8vw, 5rem);
-  font-weight: 300;
-  font-style: italic;
-  font-variation-settings: 'opsz' 72;
-  color: var(--border);
-  line-height: 1;
-  letter-spacing: -0.03em;
-  transition: color 0.4s ease;
+/* ─── Hero letters cast from real work ────────────────── */
+.cast-letter {
+  position: relative;
+  display: inline-block;
+}
+.cast-letter::after {
+  content: attr(data-c);
+  position: absolute;
+  inset: 0;
+  background: var(--art) center / cover;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+.cast-letter:hover::after {
+  opacity: 1;
+  transition-duration: 0.12s;
+}
+.cast-letter[data-lit]::after {
+  animation: ignite 0.6s var(--d) ease-out both;
+}
+@keyframes ignite {
+  0%   { opacity: 0; filter: brightness(3); }
+  100% { opacity: 1; filter: brightness(1); }
 }
 
-.process-step:hover .process-number {
-  color: var(--crimson);
+/* ─── Stacking service cards ──────────────────────────── */
+@media (min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  .stack-card { position: sticky; top: calc(5.5rem + var(--i) * 0.9rem); }
 }
+
+/* ─── Modals ──────────────────────────────────────────── */
+.modal {
+  margin: auto;
+  border: 0;
+  opacity: 0;
+  translate: 0 1.5rem;
+  transition: opacity 0.3s ease, translate 0.3s ease, display 0.3s, overlay 0.3s;
+  transition-behavior: allow-discrete;
+}
+.modal[open] { opacity: 1; translate: 0 0; }
+@starting-style {
+  .modal[open] { opacity: 0; translate: 0 1.5rem; }
+}
+.modal:modal { overscroll-behavior: contain; }
+.modal::backdrop {
+  background: rgba(0, 0, 0, 0.85);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* ─── Work grid filter morph ──────────────────────────── */
+.site-header { view-transition-name: site-header; }
+::view-transition-group(*) { animation-duration: 0.45s; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+::view-transition-group(site-header) { z-index: 10; }
 
 /* ─── Reduced Motion ─────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
@@ -519,9 +448,5 @@ html {
     animation-delay: 0ms !important;
     transition-duration: 0ms !important;
     transition-delay: 0ms !important;
-  }
-
-  .marquee-track {
-    animation: none !important;
   }
 }
