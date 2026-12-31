@@ -129,8 +129,12 @@
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
+/* Small labels and numbers. Uses the body face (no separate monospace font) to
+   keep the site to its brand typefaces; tabular figures keep numbers aligned. */
 .font-mono {
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
 }
 
 /* Updraft Topographic Weather/Contour Card Pattern */
@@ -202,7 +206,7 @@
   inset: 0;
   pointer-events: none;
   color: rgba(255, 255, 255, 0.9);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: 'Plus Jakarta Sans', sans-serif;
   font-size: 10px;
   letter-spacing: 0.08em;
   text-transform: uppercase;

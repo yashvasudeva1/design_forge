@@ -267,7 +267,7 @@ export const BriefModal: React.FC<BriefModalProps> = ({
                     </span>
                     <div>
                       <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#901a1d]">
-                        Commission Logged · Dossier Active
+                        Brief received
                       </div>
                       <h3 className="font-display text-2xl text-white">
                         Message Received.
@@ -365,7 +365,7 @@ export const BriefModal: React.FC<BriefModalProps> = ({
                 {recentlyViewed.length > 0 && (
                   <div className="border border-[var(--border)] bg-[var(--panel)] p-3">
                     <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted-foreground)] mb-2">
-                      Recently Inspected Specimens · Click to attach as reference
+                      Projects you viewed · tap to add one as a reference
                     </div>
                     <div className="flex flex-wrap gap-2">
                       {recentlyViewed.slice(0, 3).map((proj) => (
@@ -618,15 +618,18 @@ export const BriefModal: React.FC<BriefModalProps> = ({
                     {CONTACT_INFO.email}
                   </a>
                   <div className="pt-1 space-y-1 font-mono text-xs text-[var(--muted-foreground)] tabular-nums">
-                    {CONTACT_INFO.phones.map((phone) => (
-                      <a
-                        key={phone}
-                        href={`tel:${phone.replace(/\s+/g, '')}`}
-                        className="block hover:text-[var(--foreground)] transition-colors"
-                      >
-                        {phone}
-                      </a>
-                    ))}
+                    <a
+                      href={`tel:${CONTACT_INFO.phone.replace(/\s+/g, '')}`}
+                      className="block hover:text-[var(--foreground)] transition-colors"
+                    >
+                      {CONTACT_INFO.phone}
+                    </a>
+                    <a
+                      href={CONTACT_INFO.callLink}
+                      className="block text-[#901a1d] hover:text-[var(--foreground)] transition-colors"
+                    >
+                      Book a 20-minute call
+                    </a>
                   </div>
                 </div>
               </div>

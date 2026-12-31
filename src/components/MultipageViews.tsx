@@ -42,9 +42,9 @@ export const AboutPage: React.FC<{
             <div className="mt-8 lg:mt-10 pt-8 border-t border-[var(--border)] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <p className="lg:col-span-8 max-w-[720px] text-[18px] sm:text-[21px] leading-[1.52] text-[var(--muted-foreground)]">
                 <span className="text-[var(--foreground)] font-semibold">
-                  Like skilled blacksmiths transforming raw metal into refined masterpieces,
+                  An independent design studio in Delhi.
                 </span>{' '}
-                Design Forge shapes your brand vision into powerful visual identities. We combine raw creative passion with disciplined precision to craft designs that stand the test of time.
+                We make logos, brand identities, print and digital work for businesses that care how they look, and we build every piece from scratch.
               </p>
               <div className="lg:col-span-4 flex lg:justify-end">
                 <button
@@ -89,10 +89,10 @@ export const AboutPage: React.FC<{
                   - Design Forge has grown into a trusted creative studio serving ambitious brands across industries.
                 </p>
                 <p>
-                  Every project enters our forge raw and leaves refined. We don’t believe in templates or shortcuts. Each brand identity, logo, and campaign is custom-crafted through research, iteration, and relentless attention to detail.
+                  We don’t use templates or shortcuts. Each brand identity, logo and campaign is made from scratch, through research, iteration and close attention to detail.
                 </p>
                 <p className="text-[var(--foreground)] font-medium">
-                  Our team brings together graphic design, brand strategy, typography, and digital design under one roof - ensuring cohesive, powerful visual storytelling at every touchpoint.
+                  Graphic design, brand strategy, typography and digital design sit under one roof, so everything we make for you looks like it belongs together.
                 </p>
               </div>
             </div>
@@ -103,7 +103,7 @@ export const AboutPage: React.FC<{
                 { value: '6+', label: 'Years Active' },
                 { value: '150+', label: 'Projects' },
                 { value: '95%', label: 'Retention' },
-                { value: '4.5★', label: 'Client Rating' },
+                { value: '6', label: 'Disciplines' },
               ].map((stat) => (
                 <div
                   key={stat.label}
@@ -303,7 +303,7 @@ const ServiceInstrumentGraphic: React.FC<{ num: string }> = ({ num }) => {
         <div className="relative h-44 w-full rounded-[20px] border border-[var(--border)] bg-[var(--shell)] p-4 flex flex-col justify-between overflow-hidden">
           <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
             <span>Campaign Cadence</span>
-            <span className="text-[#901a1d] font-semibold">↗ +184% Reach</span>
+            <span className="text-[#901a1d] font-semibold">Weekly plan</span>
           </div>
 
           <div className="grid grid-cols-7 gap-1.5 my-auto">
@@ -892,13 +892,23 @@ export const ContactPage: React.FC<{
                 </div>
                 <div>
                   <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--muted-foreground)]">
-                    Direct Studio Lines
+                    Studio Phone
                   </span>
-                  <div className="mt-1.5 space-y-1 font-mono text-xs text-[var(--foreground)]">
-                    {CONTACT_INFO.phones.map((phone) => (
-                      <div key={phone}>{phone}</div>
-                    ))}
-                  </div>
+                  <a
+                    href={`tel:${CONTACT_INFO.phone.replace(/\s+/g, '')}`}
+                    className="mt-1 inline-block font-mono text-sm text-[var(--foreground)] hover:text-[#901a1d] transition-colors tabular-nums"
+                  >
+                    {CONTACT_INFO.phone}
+                  </a>
+                </div>
+                <div>
+                  <a
+                    href={CONTACT_INFO.callLink}
+                    className="inline-flex items-center gap-2 rounded-full bg-[#901a1d] px-5 py-2.5 text-[13px] font-semibold text-white hover:bg-black dark:hover:bg-white dark:hover:text-black transition-colors"
+                  >
+                    Book a 20-minute call
+                    <ArrowUpRight className="w-4 h-4" />
+                  </a>
                 </div>
               </div>
             </div>

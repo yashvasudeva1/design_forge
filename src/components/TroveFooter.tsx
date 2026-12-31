@@ -1,7 +1,14 @@
 import React from 'react';
-import { CONTACT_INFO } from '../data/forgeData';
+import { CONTACT_INFO, FORGE_PROJECTS } from '../data/forgeData';
 
-export type PageRoute = '/' | '/about' | '/services' | '/portfolio' | '/contact' | '/terms' | '/privacy';
+// Every client named in the footer comes from the portfolio itself, so the list
+// can never mention work the site doesn't show.
+const CLIENT_NAMES = Array.from(new Set(FORGE_PROJECTS.map((p) => p.client)));
+const clientList = `${CLIENT_NAMES.slice(0, -1).join(', ')} and ${CLIENT_NAMES[CLIENT_NAMES.length - 1]}`;
+
+export type StaticRoute = '/' | '/about' | '/services' | '/portfolio' | '/contact' | '/terms' | '/privacy';
+/** Static pages plus case study pages at /work/<slug>. */
+export type PageRoute = StaticRoute | `/work/${string}`;
 
 interface TroveFooterProps {
   isDark: boolean;
@@ -29,14 +36,14 @@ export const TroveFooter: React.FC<TroveFooterProps> = ({
       {/* Upper Colophon Grid - Exact Trove.quest 12-Column Proportions */}
       <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10 grid grid-cols-4 gap-x-4 sm:grid-cols-6 sm:gap-x-6 lg:grid-cols-12 gap-y-8 pt-16 pb-10">
         <p className="col-span-full text-[11px] leading-[1.6] text-[var(--muted-foreground)]/80 lg:col-span-6">
-          The work on this page belongs to the people and brands we forged it with: Elysium, Chocworks, Cirola, Aggarwal Living, Namespace BPIT, Darima Cheese, Opticlick, Oh Wow Gifts, World College of Medical Science, and S.D. Public School. Each card links to its project specimen. To start a commission from Delhi, write to{' '}
+          The work on this site was made with {clientList}. To start a project, write to{' '}
           <a
             href={`mailto:${CONTACT_INFO.email}`}
             className="text-[#901a1d] underline underline-offset-2 hover:text-[var(--foreground)] transition-colors"
           >
             {CONTACT_INFO.email}
           </a>{' '}
-          or call {CONTACT_INFO.phones[0]}.
+          or call {CONTACT_INFO.phone}.
         </p>
 
         <footer className="col-span-full grid grid-cols-1 gap-y-2 text-[11px] text-[var(--muted-foreground)] sm:grid-cols-[1fr_auto] sm:items-center lg:col-span-5 lg:col-start-8">
